@@ -625,7 +625,8 @@
         .home-product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #d9dde1; border-bottom: 1px solid #d9dde1; }
         .home-product { min-width: 0; padding: 18px 18px 22px; color: inherit; text-decoration: none; border-right: 1px solid #e2e5e8; }
         .home-product:last-child { border-right: 0; }
-        .home-product:nth-child(-n+4) { border-bottom: 1px solid #e2e5e8; }
+        .home-product:nth-child(-n+4),
+        .home-product:nth-child(n+5):nth-child(-n+8) { border-bottom: 1px solid #e2e5e8; }
         .home-product-image { display: block; width: 100%; height: 190px; object-fit: contain; background: #fff; }
         .home-product-name { margin: 18px 0 5px; color: #222831; font-size: 19px; line-height: 1.35; font-weight: 650; }
         .home-product-meta { margin: 0; color: #69717b; font-size: 14px; line-height: 1.6; }
@@ -651,7 +652,7 @@
             .home-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; }
             .home-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .home-product:nth-child(2n) { border-right: 0; }
-            .home-product:nth-child(-n+6) { border-bottom: 1px solid #e2e5e8; }
+            .home-product:nth-child(-n+8) { border-bottom: 1px solid #e2e5e8; }
             .home-case-grid { gap: 18px; }
         }
         @media (max-width: 640px) {
@@ -882,6 +883,14 @@
                             </video>
                             <h3 class="home-product-name">Fly Character Laser Marking</h3>
                             <p class="home-product-meta">이송 중 문자 마킹</p>
+                        </article>
+                        <article class="home-product">
+                            <video class="home-product-image" controls playsinline preload="none" poster="fly-data-matrix-poster.jpg" aria-label="Fly Data Matrix Laser Marking 동영상">
+                                <source src="fly-data-matrix-0-7-3x.mp4" type="video/mp4">
+                                브라우저가 동영상 재생을 지원하지 않습니다.
+                            </video>
+                            <h3 class="home-product-name">Fly Data Matrix Laser Marking</h3>
+                            <p class="home-product-meta">Data Matrix 코드 이송 중 레이저 마킹</p>
                         </article>
                     </div>
                 </div>
