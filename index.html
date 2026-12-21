@@ -556,7 +556,7 @@
         @media (max-width: 768px) { .product-gallery-grid { grid-template-columns:1fr; } }
 
     
-        header { position: fixed; z-index: 9999 !important; pointer-events: auto !important; }
+        header { z-index: 9999 !important; pointer-events: auto !important; }
         header * { pointer-events: auto !important; }
         .desktop-nav button, .mobile-nav button { cursor: pointer; position: relative; z-index: 10000; }
         .hero-video, .hero-video video, .hero-overlay { pointer-events: none; }
@@ -648,6 +648,102 @@
         .home-company-fact dd { margin: 5px 0 0; color: #252b33; font-size: 15px; line-height: 1.55; font-weight: 550; }
         .home-contact { padding-block: 42px; background: #f5f7f8; border-top: 1px solid #e2e5e8; }
         .home-contact .home-actions { margin-top: 0; }
+        /* Site header and inquiry layout */
+        body { margin: 0; }
+        header.site-header { position: sticky; top: 0; left: auto; right: auto; background: #fff; border-bottom: 1px solid #dce2e8; box-shadow: none; }
+        .site-header .site-width { width: min(calc(100% - 48px), 1320px); margin-inline: auto; }
+        .site-utility { background: #f4f6f8; border-bottom: 1px solid #e5e9ed; color: #566271; font-size: 12px; }
+        .site-utility .site-width { min-height: 30px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .site-utility-contact { display: flex; gap: 20px; }
+        .site-header-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; position: relative; }
+        .site-brand { display: inline-flex; align-items: center; gap: 10px; text-align: left; color: #17202c; flex: none; }
+        .site-brand-mark { display: grid; place-items: center; width: 42px; height: 42px; background: var(--kh-blue); color: white; font-size: 17px; font-weight: 700; }
+        .site-brand-name { display: block; font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
+        .site-brand-caption { display: block; margin-top: 4px; color: #647182; font-size: 10px; letter-spacing: .11em; }
+        .site-header .desktop-nav { display: flex !important; align-items: center; gap: clamp(12px, 1.6vw, 24px); font-size: 15px; font-weight: 600; white-space: nowrap; }
+        .site-header .nav-link { color: #293241; }
+        .site-header .nav-link.active { color: var(--kh-blue); }
+        .site-contact-button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 17px; color: #fff; background: var(--kh-blue); font-weight: 600; }
+        .site-menu { display: none; }
+        .site-header .mobile-nav { display: none !important; }
+        .site-menu summary { list-style: none; cursor: pointer; }
+        .site-menu summary::-webkit-details-marker { display: none; }
+        .site-menu-toggle { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid #cdd6e0; color: #263445; }
+        .site-menu-toggle svg { width: 22px; height: 22px; }
+        .site-menu-panel { position: absolute; right: 0; top: calc(100% - 1px); width: min(300px, calc(100vw - 36px)); padding: 8px 18px; border: 1px solid #d6dfe8; background: #fff; }
+        .site-menu-panel button { display: block; width: 100%; text-align: left; padding: 13px 2px; border-bottom: 1px solid #e4e8ed; font-weight: 600; }
+        .site-menu-panel button:last-child { border-bottom: 0; }
+        main.site-main { padding-top: 0 !important; }
+        @media (max-width: 1199px) {
+            .site-header .desktop-nav { display: none !important; }
+            .site-menu { display: block; }
+            .site-header-row { min-height: 68px; }
+            .site-header-actions { display: flex; align-items: center; gap: 9px; }
+        }
+        @media (min-width: 1200px) { .site-header-actions { display: none; } }
+        @media (max-width: 640px) {
+            .site-header .site-width { width: calc(100% - 32px); }
+            .site-utility { display: none; }
+            .site-header-row { min-height: 62px; gap: 8px; }
+            .site-brand-mark { width: 36px; height: 36px; font-size: 15px; }
+            .site-brand-name { font-size: 16px; }
+            .site-brand-caption { display: none; }
+            .site-contact-button { padding: 0 10px; min-height: 38px; font-size: 13px; }
+            .site-menu-toggle { width: 38px; height: 38px; }
+        }
+        .home-hero { padding-block: clamp(34px, 5vw, 72px); }
+        .home-hero-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 60px); }
+        .home-hero-media { position: relative; overflow: hidden; }
+        .home-hero-media video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+        .hero-video-control { position: absolute; right: 12px; bottom: 12px; min-height: 34px; padding: 0 12px; color: #fff; background: rgba(19, 28, 39, .82); border: 1px solid rgba(255,255,255,.5); font-size: 13px; font-weight: 600; }
+        .home-video-note { margin: 8px 0 0; color: #687483; font-size: 12px; }
+        .home-video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .home-video-card { min-width: 0; border-bottom: 1px solid #dce2e8; padding-bottom: 18px; }
+        .home-video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #182331; }
+        .home-video-card h3 { margin: 16px 0 6px; font-size: 19px; font-weight: 650; color: #202833; }
+        .home-video-card p { margin: 0 0 10px; color: #526071; line-height: 1.6; font-size: 15px; }
+        @media (max-width: 760px) { .home-video-grid { grid-template-columns: 1fr; } }
+        .inquiry-intro { padding: 42px 0 28px; border-bottom: 1px solid #dce2e8; background: #fff; }
+        .inquiry-wrap { width: min(calc(100% - 48px), 1240px); margin-inline: auto; }
+        .inquiry-intro h2 { margin: 0; color: #202833; font-size: clamp(32px, 4vw, 48px); font-weight: 700; letter-spacing: -.045em; }
+        .inquiry-intro p { margin: 12px 0 0; color: #526071; font-size: 17px; line-height: 1.7; }
+        .inquiry-body { padding: 36px 0 64px; background: #f5f7f9; }
+        .inquiry-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); align-items: start; gap: 24px; }
+        .inquiry-form-card, .inquiry-side-card { background: #fff; border: 1px solid #dce2e8; padding: clamp(18px, 2.5vw, 32px); }
+        #inquiryForm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        #inquiryForm > [class~="md:col-span-2"] { grid-column: 1 / -1; }
+        #inquiryForm input:not([type=checkbox]):not([type=radio]), #inquiryForm select, #inquiryForm textarea { min-width: 0; }
+        .inquiry-side-card + .inquiry-side-card { margin-top: 16px; }
+        .inquiry-side-card h3 { margin: 0 0 10px; font-size: 20px; font-weight: 650; color: #202833; }
+        .inquiry-side-card p { color: #526071; line-height: 1.65; font-size: 14px; }
+        .inquiry-side-card .text-white { color: #202833; }
+        .inquiry-side-card .text-slate-300, .inquiry-side-card .text-slate-400 { color: #526071; }
+        .inquiry-side-card .border-white\/10 { border-color: #dce2e8; }
+        #inquiryForm input:not([type=checkbox]):not([type=radio]):not([type=file]),
+        #inquiryForm textarea, #inquiryForm select { border: 1px solid #cbd5df; background: #fff; color: #202833; }
+        #inquiryForm input:focus-visible, #inquiryForm textarea:focus-visible, #inquiryForm select:focus-visible,
+        .site-header button:focus-visible, .site-menu summary:focus-visible { outline: 2px solid var(--kh-blue); outline-offset: 2px; }
+        .attachment-zone { display: block; margin-top: 16px; padding: 18px 14px; border: 1px dashed #93a8be; background: #f7faff; }
+        .attachment-zone input { display: block; width: 100%; margin: 12px 0 0; color: #344256; font-size: 13px; }
+        .attachment-zone input::file-selector-button { padding: 8px 10px; margin-right: 8px; border: 1px solid #a7b9cc; color: #005bac; background: #fff; cursor: pointer; }
+        .attachment-list { margin: 10px 0 0; padding-left: 18px; overflow-wrap: anywhere; color: #465468; font-size: 13px; }
+        .attachment-status { margin-top: 10px; font-size: 13px; color: #526071; }
+        .inquiry-side-details { display: grid; gap: 10px; margin: 14px 0 0; font-size: 14px; color: #344256; }
+        .inquiry-side-details a { color: var(--kh-blue); }
+        @media (max-width: 850px) {
+            .inquiry-layout { grid-template-columns: minmax(0, 1fr); }
+            .inquiry-sidebar { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+            .inquiry-side-card + .inquiry-side-card { margin-top: 0; }
+        }
+        @media (max-width: 640px) {
+            .home-hero-grid { grid-template-columns: 1fr; gap: 20px; }
+            .inquiry-wrap { width: calc(100% - 32px); }
+            .inquiry-intro { padding: 28px 0 20px; }
+            .inquiry-body { padding: 20px 0 38px; }
+            #inquiryForm { grid-template-columns: 1fr; gap: 16px; }
+            #inquiryForm > * { grid-column: 1 / -1; }
+            .inquiry-sidebar { grid-template-columns: 1fr; }
+        }
         /* Company introduction: process-led, photo-light presentation */
         .company-page { color: #171d29; background: #fff; }
         .company-wrap { width: min(calc(100% - 48px), 1320px); margin-inline: auto; }
@@ -826,48 +922,53 @@
 
 </head>
 <body>
-    <header class="fixed top-0 left-0 right-0 z-[9999] bg-white/95 backdrop-blur top-shadow">
-        <div class="hidden lg:block border-b border-slate-100 bg-slate-50 text-xs text-slate-500">
-            <div class="max-w-7xl mx-auto px-6 py-2 flex justify-between items-center">
+    <header class="site-header">
+        <div class="site-utility">
+            <div class="site-width">
                 <div>Industrial Laser Marking · Automation · Vision Solution</div>
-                <div class="flex gap-5">
+                <div class="site-utility-contact">
                     <span>TEL 031-355-3164</span>
                     <span>FAX 031-355-3129</span>
                     <span>E-mail owen@kooky.co.kr</span>
                 </div>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <button type="button" onclick="showSection('home')" class="flex items-center gap-3 text-left" aria-label="홈으로 이동">
-                <span class="w-11 h-11 rounded-md kh-logo-badge flex items-center justify-center font-black tracking-tight"><span class="kh-logo-text text-[18px]">KH</span></span>
+        <div class="site-width site-header-row">
+            <button type="button" onclick="showSection('home')" class="site-brand" aria-label="홈으로 이동">
+                <span class="site-brand-mark">KH</span>
                 <span>
-                    <span class="block text-xl font-black tracking-[-0.04em]">KOOKYHON LASER</span>
-                    <span class="block text-xs text-slate-500 tracking-[0.18em] uppercase">Process Proven Laser Technology</span>
+                    <span class="site-brand-name">KOOKYHON LASER</span>
+                    <span class="site-brand-caption">PROCESS PROVEN LASER TECHNOLOGY</span>
                 </span>
             </button>
 
-            <nav class="desktop-nav flex items-center gap-5 text-[14px] font-bold">
+            <nav class="desktop-nav" aria-label="주 메뉴">
                 <button type="button" class="nav-link active" data-section="home" onclick="showSection('home')">홈</button>
                 <button type="button" class="nav-link" data-section="company" onclick="showSection('company')">회사소개</button>
                 <button type="button" class="nav-link" data-section="products" onclick="showSection('products')">제품소개</button>
                 <button type="button" class="nav-link" data-section="applications" onclick="showSection('applications')">레이저 응용</button>
                 <button type="button" class="nav-link" data-section="cases" onclick="showSection('cases')">적용사례</button>
                 <button type="button" class="nav-link" data-section="marking_service" onclick="showSection('marking_service')">레이저 임가공</button>
-                <button type="button" class="px-5 py-3 rounded-sm kh-btn-primary" onclick="showSection('inquiry_board')">상담문의</button>
+                <button type="button" class="site-contact-button" data-section="contact" onclick="showSection('contact')">상담문의</button>
             </nav>
+            <div class="site-header-actions">
+                <button type="button" class="site-contact-button" onclick="showSection('contact')">상담문의</button>
+                <details class="site-menu" id="siteMenu">
+                    <summary class="site-menu-toggle" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8"/></svg></summary>
+                    <nav class="site-menu-panel" aria-label="작은 화면 메뉴">
+                        <button type="button" onclick="showSection('home')">홈</button>
+                        <button type="button" onclick="showSection('company')">회사소개</button>
+                        <button type="button" onclick="showSection('products')">제품소개</button>
+                        <button type="button" onclick="showSection('applications')">레이저 응용</button>
+                        <button type="button" onclick="showSection('cases')">적용사례</button>
+                        <button type="button" onclick="showSection('marking_service')">레이저 임가공</button>
+                    </nav>
+                </details>
+            </div>
         </div>
-        <nav class="mobile-nav grid-cols-3 sm:grid-cols-4 border-t border-slate-100 text-sm font-bold text-center bg-white">
-            <button type="button" class="py-3" onclick="showSection('company')">회사소개</button>
-            <button type="button" class="py-3" onclick="showSection('products')">제품</button>
-            <button type="button" class="py-3" onclick="showSection('applications')">응용</button>
-            <button type="button" class="py-3" onclick="showSection('cases')">사례</button>
-            <button type="button" class="py-3" onclick="showSection('marking_service')">임가공</button>
-            <button type="button" class="py-3 text-[var(--kh-blue)]" onclick="showSection('inquiry_board')">문의</button>
-            <a class="py-3 border-t border-slate-100" href="admin.html">관리자</a>
-        </nav>
     </header>
 
-    <main class="pt-[112px] lg:pt-[116px]">
+    <main class="site-main">
         <section id="home" class="page-section active">
             <section class="home-hero">
                 <div class="home-wrap home-hero-grid">
@@ -881,14 +982,8 @@
                         </div>
                     </div>
                     <div class="home-hero-media">
-                        <video autoplay muted loop playsinline preload="metadata" class="home-video-desktop">
-                            <source src="hero_kookyhon_dynamic_v10.mp4" type="video/mp4">
-                            <source src="hero.mp4" type="video/mp4">
-                        </video>
-                        <video autoplay muted loop playsinline preload="metadata" class="home-hero-mobile">
-                            <source src="hero_kookyhon_mobile_v10.mp4" type="video/mp4">
-                            <source src="hero.mp4" type="video/mp4">
-                        </video>
+                        <video id="homeHeroVideo" muted loop playsinline preload="auto" aria-label="레이저 장비 소개 영상" data-desktop-src="hero_kookyhon_dynamic_v10.mp4" data-mobile-src="hero_kookyhon_mobile_v10.mp4"></video>
+                        <button type="button" class="hero-video-control" id="heroVideoControl" aria-label="소개 영상 일시 정지">Ⅱ 일시 정지</button>
                     </div>
                 </div>
             </section>
@@ -946,30 +1041,35 @@
                             <p class="home-product-meta">CO₂ 레이저 마킹 시스템</p>
                             <span class="home-product-more">제품 정보 →</span>
                         </a>
-                        <article class="home-product">
-                            <video class="home-product-image" controls playsinline preload="none" poster="vision-align-inspection-poster.jpg" aria-label="Vision Align & Inspection Marking Unit 동영상">
-                                <source src="vision-align-inspection-marking-unit.mp4" type="video/mp4">
-                                브라우저가 동영상 재생을 지원하지 않습니다.
-                            </video>
-                            <h3 class="home-product-name">VISION ALIGN &amp; INSPECTION MARKING UNIT</h3>
-                            <p class="home-product-meta">비전 정렬·검사 마킹 유닛</p>
-                            <a href="index.html?section=products&amp;category=custom&amp;model=vision_marking" class="home-product-more">제품 정보 →</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="home-section" aria-labelledby="homeVideoTitle">
+                <div class="home-wrap">
+                    <div class="home-section-head">
+                        <div>
+                            <p class="home-label">공정 영상</p>
+                            <h2 class="home-heading" id="homeVideoTitle">마킹과 검사 과정을 영상으로 확인하세요</h2>
+                            <p class="home-copy">각 영상을 선택해 비전 검사와 이송 중 마킹 과정을 살펴보세요.</p>
+                        </div>
+                    </div>
+                    <div class="home-video-grid">
+                        <article class="home-video-card">
+                            <video controls playsinline preload="none" poster="vision-align-inspection-poster.jpg" aria-label="Vision Align &amp; Inspection Marking Unit 동영상"><source src="vision-align-inspection-marking-unit.mp4" type="video/mp4">브라우저가 동영상 재생을 지원하지 않습니다.</video>
+                            <h3>Vision Align &amp; Inspection Marking Unit</h3>
+                            <p>비전 정렬·검사 마킹 유닛</p>
+                            <a href="index.html?section=products&amp;category=custom&amp;model=vision_marking" class="home-text-link">제품 정보 →</a>
                         </article>
-                        <article class="home-product">
-                            <video class="home-product-image" controls playsinline preload="none" poster="fly-marking-poster.jpg" aria-label="Fly Character Laser Marking 동영상">
-                                <source src="fly-marking-5-23.mp4" type="video/mp4">
-                                브라우저가 동영상 재생을 지원하지 않습니다.
-                            </video>
-                            <h3 class="home-product-name">Fly Character Laser Marking</h3>
-                            <p class="home-product-meta">이송 중 문자 마킹</p>
+                        <article class="home-video-card">
+                            <video controls playsinline preload="none" poster="fly-marking-poster.jpg" aria-label="Fly Character Laser Marking 동영상"><source src="fly-marking-5-23.mp4" type="video/mp4">브라우저가 동영상 재생을 지원하지 않습니다.</video>
+                            <h3>Fly Character Laser Marking</h3>
+                            <p>이송 중 문자 마킹</p>
                         </article>
-                        <article class="home-product">
-                            <video class="home-product-image" controls playsinline preload="none" poster="fly-data-matrix-poster.jpg" aria-label="Fly Data Matrix Laser Marking 동영상">
-                                <source src="fly-data-matrix-0-7-3x.mp4" type="video/mp4">
-                                브라우저가 동영상 재생을 지원하지 않습니다.
-                            </video>
-                            <h3 class="home-product-name">Fly Data Matrix Laser Marking</h3>
-                            <p class="home-product-meta">Data Matrix 코드 이송 중 레이저 마킹</p>
+                        <article class="home-video-card">
+                            <video controls playsinline preload="none" poster="fly-data-matrix-poster.jpg" aria-label="Fly Data Matrix Laser Marking 동영상"><source src="fly-data-matrix-0-7-3x.mp4" type="video/mp4">브라우저가 동영상 재생을 지원하지 않습니다.</video>
+                            <h3>Fly Data Matrix Laser Marking</h3>
+                            <p>Data Matrix 코드 이송 중 레이저 마킹</p>
                         </article>
                     </div>
                 </div>
@@ -2850,20 +2950,12 @@
         </section>
 
         <section id="inquiry_board" class="page-section">
-            <section class="bg-slate-950 text-white py-24">
-                <div class="max-w-7xl mx-auto px-6">
-                    <div class="section-kicker mb-6">Inquiry Board</div>
-                    <h2 class="text-5xl md:text-6xl font-black tracking-[-0.06em]">상담문의 내용입력</h2>
-                    <p class="mt-6 max-w-3xl text-slate-300 leading-8 text-lg">
+            <section class="inquiry-intro">
+                <div class="inquiry-wrap">
+                    <h2>상담문의</h2>
+                    <p>
                         공개 문의는 닉네임과 간단한 내용이 보이며, 비공개 문의는 접수일과 진행 상태만 익명으로 표시됩니다. 문의 상세 내용과 개인정보는 작성자와 관리자만 확인할 수 있습니다.
                     </p>
-<div class="mt-10 bg-white/10 border border-white/10 p-6 rounded-sm max-w-4xl">
-                        <h3 class="text-2xl font-black">제품에 적합한 레이저 마킹기를 확인해 보세요</h3>
-                        <p class="mt-4 text-slate-300 leading-8">
-                            마킹할 제품의 사진, 소재, 크기, 생산 수량과 원하는 마킹 내용을 보내주시면
-                            파이버, UV, CO2 레이저 가공 테스트를 통해 적합한 레이저 종류와 장비 구성을 검토해 드립니다.
-                        </p>
-                    </div>
                 </div>
             </section>
 
@@ -2871,8 +2963,7 @@
                 <div class="max-w-7xl mx-auto px-6">
                     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8">
                         <div>
-                            <div class="section-kicker mb-5">Consultation List</div>
-                            <h3 class="text-4xl font-black tracking-[-0.05em]">상담문의 리스트</h3>
+                            <h3 class="text-3xl font-bold tracking-[-0.04em]">상담문의 목록</h3>
                             <p class="mt-3 text-slate-600 leading-7">
                                 공개 문의는 닉네임과 간단한 내용을, 비공개 문의는 개인정보와 내용을 가린 접수일 및 진행 상태만 표시합니다.
                             </p>
@@ -2920,16 +3011,15 @@
         </section>
 
         <section id="contact" class="page-section">
-            <section class="bg-slate-950 text-white py-24">
-                <div class="max-w-7xl mx-auto px-6">
-                    <div class="section-kicker mb-6">Contact</div>
-                    <h2 class="text-5xl md:text-6xl font-black tracking-[-0.06em]">상담문의</h2>
-                    <p class="mt-6 max-w-3xl text-slate-300 leading-8 text-lg">가공 소재, 제품 크기, 마킹 내용, 생산 속도, 자동화 필요 여부를 알려주시면 적합한 구성을 검토하겠습니다.</p>
+            <section class="inquiry-intro">
+                <div class="inquiry-wrap">
+                    <h2>상담문의</h2>
+                    <p>소재와 마킹 조건을 알려주시면 검토에 도움이 됩니다. 제품 사진이나 도면도 첨부할 수 있습니다.</p>
                 </div>
             </section>
-            <section class="py-24 bg-[var(--kh-bg)]">
-                <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1fr_420px] gap-8">
-                    <div class="kh-card p-8 md:p-10 rounded-sm">
+            <section class="inquiry-body">
+                <div class="inquiry-wrap inquiry-layout">
+                    <div class="inquiry-form-card">
                         <form id="inquiryForm" autocomplete="off" class="grid md:grid-cols-2 gap-5" onsubmit="submitInquiry(); return false;">
                             <div class="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
                                 <label for="inquiryWebsite">이 항목은 비워 두세요</label>
@@ -3046,10 +3136,20 @@
                                 <span class="block mt-2 text-xs text-slate-500 leading-5">장비 종류, 제품 소재와 크기, 원하는 마킹 내용, 생산 수량·속도, 자동화 필요 여부를 알려주시면 상담이 빨라집니다.</span>
                             </label>
 
+                            <div class="md:col-span-2">
+                                <label for="inquiryAttachment" class="font-bold text-slate-700">사진·도면 첨부 <span class="text-sm font-normal">(선택)</span></label>
+                                <div class="attachment-zone">
+                                    <p>제품 사진 또는 PDF 도면을 선택해 주세요.</p>
+                                    <input id="inquiryAttachment" name="inquiryAttachment" type="file" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf" aria-describedby="attachmentHelp">
+                                    <p id="attachmentHelp" class="attachment-status">JPG, PNG, PDF 중 1개, 최대 5MB입니다. 첨부 파일은 관리자만 열람합니다.</p>
+                                </div>
+                                <p id="attachmentError" class="attachment-status" role="status" aria-live="polite"></p>
+                            </div>
+
                             <div class="md:col-span-2 border border-slate-300 rounded-sm p-5 bg-slate-50">
                                 <p class="font-black text-slate-900">개인정보 수집·이용 안내</p>
                                 <ul class="mt-3 space-y-1 text-xs text-slate-600 leading-6">
-                                    <li>수집 항목: 닉네임, 업체명, 성함, 연락처, 이메일, 문의내용, 확인용 비밀번호, 스팸 방지용 접속 IP 해시</li>
+                                    <li>수집 항목: 닉네임, 업체명, 성함, 연락처, 이메일, 문의내용, 확인용 비밀번호, 선택 첨부 파일, 스팸 방지용 접속 IP 해시</li>
                                     <li>이용 목적: 상담 접수, 견적 검토, 답변 확인, 상담 이력 관리 및 자동 스팸 접수 방지</li>
                                     <li>보유 기간: 상담 정보는 처리 완료 후 1년. 스팸 방지용 IP 해시는 요청 제한 확인에만 사용하고 오래된 기록은 자동 정리합니다. 단, 계약 체결 또는 관계 법령상 보관 의무가 있는 경우 해당 기간까지 보관</li>
                                     <li>동의를 거부할 수 있으나, 필수 정보 수집에 동의하지 않으면 온라인 문의 접수가 어렵습니다.</li>
@@ -3068,8 +3168,9 @@
                             </div>
                         </form>
                     </div>
-                    <aside class="bg-slate-950 text-white p-8 md:p-10 rounded-sm">
-                        <h3 class="text-2xl font-black tracking-[-0.03em]">쿠키혼레이저㈜</h3>
+                    <aside class="inquiry-sidebar">
+                      <div class="inquiry-side-card">
+                        <h3>쿠키혼레이저㈜</h3>
                         <div class="mt-8 space-y-5 text-slate-300 leading-7">
                             <p><span class="block text-white font-black">TEL</span>031-355-3164</p>
                             <p><span class="block text-white font-black">FAX</span>031-355-3129</p>
@@ -3083,6 +3184,7 @@
                             <p class="font-bold text-white mb-2">문의 접수 방식</p>
                             <p>등록한 문의는 보안 연결을 통해 상담문의 DB에 저장되며 접수번호가 발급됩니다. 관리자가 내용을 확인하고 답변을 등록하면 접수번호와 확인용 비밀번호로 답변을 확인할 수 있습니다.</p>
                         </div>
+                      </div>
                     </aside>
                 </div>
             </section>
@@ -3152,6 +3254,97 @@
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_WBqZIpbSfr1_J1xieoIzzA_R9AWhzJu';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
         const inquiryFormElement = document.getElementById('inquiryForm');
+        const heroVideo = document.getElementById('homeHeroVideo');
+        const heroVideoControl = document.getElementById('heroVideoControl');
+        const heroMobileQuery = window.matchMedia('(max-width: 640px)');
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let heroPausedByUser = reducedMotionQuery.matches;
+
+        function updateHeroControl() {
+            if (!heroVideo || !heroVideoControl) return;
+            const paused = heroVideo.paused;
+            heroVideoControl.textContent = paused ? '▶ 재생' : 'Ⅱ 일시 정지';
+            heroVideoControl.setAttribute('aria-label', paused ? '소개 영상 재생' : '소개 영상 일시 정지');
+        }
+
+        function updateHeroPlayback() {
+            if (!heroVideo) return;
+            const homeVisible = document.getElementById('home')?.classList.contains('active');
+            if (!homeVisible || document.hidden || heroPausedByUser) {
+                heroVideo.pause();
+            } else {
+                heroVideo.play().catch(updateHeroControl);
+            }
+            updateHeroControl();
+        }
+
+        function updateHeroVideoSource() {
+            if (!heroVideo) return;
+            const source = heroMobileQuery.matches ? heroVideo.dataset.mobileSrc : heroVideo.dataset.desktopSrc;
+            if (heroVideo.getAttribute('src') !== source) heroVideo.src = source;
+            updateHeroPlayback();
+        }
+
+        heroVideo?.addEventListener('play', updateHeroControl);
+        heroVideo?.addEventListener('pause', updateHeroControl);
+        heroVideoControl?.addEventListener('click', () => {
+            heroPausedByUser = !heroVideo.paused;
+            updateHeroPlayback();
+        });
+        heroMobileQuery.addEventListener('change', updateHeroVideoSource);
+        reducedMotionQuery.addEventListener('change', event => {
+            heroPausedByUser = event.matches;
+            updateHeroPlayback();
+        });
+        document.addEventListener('visibilitychange', updateHeroPlayback);
+        updateHeroVideoSource();
+
+        const siteMenu = document.getElementById('siteMenu');
+        document.addEventListener('click', event => {
+            if (siteMenu?.open && (!siteMenu.contains(event.target) || event.target.closest('button'))) siteMenu.open = false;
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && siteMenu?.open) {
+                siteMenu.open = false;
+                siteMenu.querySelector('summary')?.focus();
+            }
+        });
+
+        const inquiryAttachment = document.getElementById('inquiryAttachment');
+        const attachmentError = document.getElementById('attachmentError');
+        const attachmentTypes = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
+        function validateInquiryAttachment(file) {
+            if (!file) return '';
+            if (!attachmentTypes[file.type]) return 'JPG, PNG, PDF 파일만 첨부할 수 있습니다.';
+            if (file.size > 5 * 1024 * 1024 || file.size === 0) return '비어 있지 않은 5MB 이하 파일을 선택해 주세요.';
+            return '';
+        }
+        inquiryAttachment?.addEventListener('change', () => {
+            const error = validateInquiryAttachment(inquiryAttachment.files?.[0]);
+            attachmentError.textContent = error;
+            if (error) inquiryAttachment.value = '';
+        });
+        async function uploadInquiryAttachment(file, code, password) {
+            const body = new FormData();
+            body.append('file', file);
+            body.append('code', code);
+            body.append('password', password);
+            const { error } = await supabaseClient.functions.invoke('inquiry-attachment', { body });
+            if (error) throw error;
+        }
+
+        async function retryInquiryAttachment(button, file, code, password) {
+            button.disabled = true;
+            const status = document.getElementById('submittedAttachmentStatus');
+            try {
+                await uploadInquiryAttachment(file, code, password);
+                if (status) status.textContent = '첨부 파일이 저장되었습니다.';
+                button.remove();
+            } catch (error) {
+                if (status) status.textContent = '문의는 접수되었습니다. 첨부 파일 저장을 다시 시도해 주세요.';
+                button.disabled = false;
+            }
+        }
         inquiryFormElement?.addEventListener('focusin', () => {
             if (!inquiryFormElement.dataset.firstInteractionAt) {
                 inquiryFormElement.dataset.firstInteractionAt = String(Date.now());
@@ -3222,6 +3415,12 @@
                 alert('상담 유형, 닉네임, 업체명, 성함, 연락처, 이메일, 문의 확인용 비밀번호, 문의내용과 개인정보 수집·이용 동의는 필수입니다.');
                 return;
             }
+            const attachment = inquiryAttachment?.files?.[0];
+            const attachmentValidation = validateInquiryAttachment(attachment);
+            if (attachmentValidation) {
+                attachmentError.textContent = attachmentValidation;
+                return;
+            }
 
             const inquiryTypeNames = {
                 sample: '샘플 테스트 문의',
@@ -3276,9 +3475,26 @@
                     <a href="inquiry-check.html" class="font-black text-[var(--kh-blue)]">답변 확인 페이지로 이동 →</a>
                 </div>
             `;
+            if (attachment && publicCode) {
+                const attachmentResult = document.createElement('div');
+                attachmentResult.className = 'mt-3';
+                const status = document.createElement('p');
+                status.id = 'submittedAttachmentStatus';
+                status.setAttribute('aria-live', 'polite');
+                const retry = document.createElement('button');
+                retry.type = 'button';
+                retry.className = 'mt-2 home-text-link';
+                retry.textContent = '첨부 다시 시도';
+                retry.addEventListener('click', () => retryInquiryAttachment(retry, attachment, publicCode, password));
+                attachmentResult.append(status, retry);
+                resultBox.append(attachmentResult);
+                await retryInquiryAttachment(retry, attachment, publicCode, password);
+            }
             form.reset();
             delete form.dataset.firstInteractionAt;
             document.getElementById('visibilityPrivate').checked = true;
+            if (attachmentError) attachmentError.textContent = '';
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         async function copyInquiryReceipt() {
@@ -3562,6 +3778,7 @@
                 document.querySelectorAll('.nav-link').forEach(link => {
                     link.classList.toggle('active', link.dataset.section === sectionId);
                 });
+                if (typeof updateHeroPlayback === 'function') updateHeroPlayback();
 
                 if (sectionId === 'inquiry_board' && typeof loadIndexPublicInquiries === 'function') {
                     loadIndexPublicInquiries();

@@ -1,0 +1,6 @@
+project_id = "kzbchskpscdyzwqqcqhk"
+
+[functions.inquiry-attachment]
+# Public submissions are verified with the inquiry code and password.
+# Admin downloads are verified with Supabase Auth inside the function.
+verify_jwt = false

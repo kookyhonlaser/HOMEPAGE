@@ -121,7 +121,7 @@ const inquiryId = Number(params.get('id'));
 
 async function checkSessionAndLoad() {
     const { data } = await supabaseClient.auth.getSession();
-    if (!data.session) {
+    if (data.session?.user?.id !== '3be6094d-994e-4f8a-95db-7eb0cf602e32') {
         document.getElementById('loginNotice').classList.remove('hidden');
         return;
     }
@@ -183,6 +183,8 @@ function renderDetail(item) {
             <div class="bg-slate-50 border border-slate-200 p-6 rounded-sm whitespace-pre-wrap leading-8">${esc(displayMessage)}</div>
         </div>
 
+        <div id="adminAttachment" class="mt-8" aria-live="polite"></div>
+
         <div class="mt-8">
             <h3 class="text-xl font-black mb-3">관리자 답글</h3>
             <textarea id="replyText" rows="8" class="w-full p-5 border border-slate-300 rounded-sm focus:outline-none focus:border-[var(--kh-blue)]" placeholder="고객에게 보여질 답글을 입력하세요.">${esc(item.admin_reply || '')}</textarea>
@@ -194,6 +196,42 @@ function renderDetail(item) {
             </div>
         </div>
     `;
+    loadInquiryAttachment(item.public_code);
+}
+
+async function loadInquiryAttachment(code) {
+    const box = document.getElementById('adminAttachment');
+    if (!box || !code) return;
+    const { data, error } = await supabaseClient.functions.invoke('inquiry-attachment', {
+        body: { action: 'info', code }
+    });
+    if (error || !data?.found) return;
+    const heading = document.createElement('h3');
+    heading.className = 'text-xl font-black mb-3';
+    heading.textContent = '첨부 파일';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'px-5 py-3 kh-btn-line rounded-sm';
+    button.textContent = data.name + ' 다운로드';
+    button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+            const response = await supabaseClient.functions.invoke('inquiry-attachment', {
+                body: { action: 'download', code }
+            });
+            if (response.error || !response.data?.url) throw new Error('다운로드 주소를 만들지 못했습니다.');
+            const link = document.createElement('a');
+            link.href = response.data.url;
+            link.download = response.data.name;
+            link.rel = 'noopener';
+            link.click();
+        } catch (error) {
+            alert(error.message || '첨부 파일을 불러오지 못했습니다.');
+        } finally {
+            button.disabled = false;
+        }
+    });
+    box.replaceChildren(heading, button);
 }
 
 async function saveReply(id) {
