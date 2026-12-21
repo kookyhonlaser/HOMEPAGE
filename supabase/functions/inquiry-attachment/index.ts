@@ -62,6 +62,10 @@ Deno.serve(async (req: Request) => {
     }
     if ((req.headers.get("content-type") || "").includes("application/json")) {
       const body = await req.json();
+      if (body.action === "available") {
+        const { error } = await db.from("inquiry_attachment_files").select("inquiry_code", { head: true }).limit(1);
+        return json(req, 200, { available: !error });
+      }
       if (!["info", "download"].includes(body.action) || typeof body.code !== "string" ||
         !body.code || body.code.length > 80) {
         return json(req, 400, { error: "잘못된 요청입니다." });

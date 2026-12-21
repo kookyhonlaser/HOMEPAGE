@@ -962,6 +962,7 @@
                         <button type="button" onclick="showSection('applications')">레이저 응용</button>
                         <button type="button" onclick="showSection('cases')">적용사례</button>
                         <button type="button" onclick="showSection('marking_service')">레이저 임가공</button>
+                        <a href="admin.html" class="block py-3 font-semibold">관리자</a>
                     </nav>
                 </details>
             </div>
@@ -3014,7 +3015,11 @@
             <section class="inquiry-intro">
                 <div class="inquiry-wrap">
                     <h2>상담문의</h2>
-                    <p>소재와 마킹 조건을 알려주시면 검토에 도움이 됩니다. 제품 사진이나 도면도 첨부할 수 있습니다.</p>
+                    <div class="mt-3 flex flex-wrap gap-5 home-text-link">
+                        <button type="button" onclick="showSection('inquiry_board')">상담문의 목록</button>
+                        <a href="inquiry-check.html">내 문의 답변 확인 →</a>
+                    </div>
+                    <p>소재와 마킹 조건을 알려주시면 검토에 도움이 됩니다. <span id="attachmentIntro" hidden>제품 사진이나 도면도 첨부할 수 있습니다.</span></p>
                 </div>
             </section>
             <section class="inquiry-body">
@@ -3136,7 +3141,7 @@
                                 <span class="block mt-2 text-xs text-slate-500 leading-5">장비 종류, 제품 소재와 크기, 원하는 마킹 내용, 생산 수량·속도, 자동화 필요 여부를 알려주시면 상담이 빨라집니다.</span>
                             </label>
 
-                            <div class="md:col-span-2">
+                            <div class="md:col-span-2" id="attachmentField" hidden>
                                 <label for="inquiryAttachment" class="font-bold text-slate-700">사진·도면 첨부 <span class="text-sm font-normal">(선택)</span></label>
                                 <div class="attachment-zone">
                                     <p>제품 사진 또는 PDF 도면을 선택해 주세요.</p>
@@ -3252,7 +3257,7 @@
 
         const SUPABASE_URL = 'https://kzbchskpscdyzwqqcqhk.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_WBqZIpbSfr1_J1xieoIzzA_R9AWhzJu';
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
         const inquiryFormElement = document.getElementById('inquiryForm');
         const heroVideo = document.getElementById('homeHeroVideo');
         const heroVideoControl = document.getElementById('heroVideoControl');
@@ -3312,6 +3317,16 @@
 
         const inquiryAttachment = document.getElementById('inquiryAttachment');
         const attachmentError = document.getElementById('attachmentError');
+        async function checkAttachmentAvailability() {
+            if (!document.getElementById('attachmentField').hidden || !supabaseClient) return;
+            try {
+                const { data } = await supabaseClient.functions.invoke('inquiry-attachment', { body: { action: 'available' } });
+                if (data?.available === true) {
+                    document.getElementById('attachmentField').hidden = false;
+                    document.getElementById('attachmentIntro').hidden = false;
+                }
+            } catch { /* Keep text inquiries available during storage outages. */ }
+        }
         const attachmentTypes = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
         function validateInquiryAttachment(file) {
             if (!file) return '';
@@ -3385,6 +3400,18 @@
         }
 
         async function submitInquiry() {
+            const button = inquiryFormElement.querySelector('button[type="submit"]');
+            if (button.disabled) return;
+            if (!supabaseClient) return alert('상담 접수 서비스에 연결할 수 없습니다. 새로고침 후 다시 시도해 주세요.');
+            button.disabled = true;
+            try {
+                await registerInquiry();
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function registerInquiry() {
             const form = document.getElementById('inquiryForm');
             const websiteTrap = document.getElementById('inquiryWebsite');
             const firstInteractionAt = Number(form?.dataset.firstInteractionAt || 0);
@@ -3779,6 +3806,7 @@
                     link.classList.toggle('active', link.dataset.section === sectionId);
                 });
                 if (typeof updateHeroPlayback === 'function') updateHeroPlayback();
+                if (sectionId === 'contact') checkAttachmentAvailability();
 
                 if (sectionId === 'inquiry_board' && typeof loadIndexPublicInquiries === 'function') {
                     loadIndexPublicInquiries();
