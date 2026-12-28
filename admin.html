@@ -133,6 +133,9 @@
             <div class="kh-card rounded-sm overflow-hidden">
                 <div class="px-6 py-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                     <div class="font-black">문의 리스트</div>
+                    <div id="salesFilter" class="text-sm"><label>영업 단계
+                        <select class="border p-2" disabled><option value="">전체</option><option value="due">오늘까지 연락</option></select>
+                    </label> <span role="status"></span></div>
                     <div class="text-sm text-slate-500">상세 상담내용과 답글은 돋보기 아이콘을 눌러 확인합니다.</div>
                 </div>
                 <div class="overflow-x-auto">
@@ -156,6 +159,7 @@
         </section>
     </main>
 
+<script src="sales.js"></script>
 <script>
 const ADMIN_EMAIL = 'owen@kooky.co.kr';
 const ADMIN_ID = '3be6094d-994e-4f8a-95db-7eb0cf602e32';
@@ -234,6 +238,7 @@ async function loadInquiries(filter = currentFilter) {
     const filtered = allItems.filter(item => filter === 'all' || item.visibility === filter);
 
     if (!filtered.length) {
+        Sales.list([]);
         tbody.innerHTML = '<tr><td colspan="8" class="px-5 py-8 text-slate-500">표시할 문의가 없습니다.</td></tr>';
         return;
     }
@@ -264,6 +269,7 @@ async function loadInquiries(filter = currentFilter) {
             </td>
         </tr>
     `).join('');
+    Sales.list(filtered);
 }
 
 function renderCounts() {

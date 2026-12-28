@@ -115,6 +115,7 @@
         </section>
     </main>
 
+<script src="sales.js"></script>
 <script>
 const params = new URLSearchParams(location.search);
 const inquiryId = Number(params.get('id'));
@@ -183,6 +184,7 @@ function renderDetail(item) {
             <div class="bg-slate-50 border border-slate-200 p-6 rounded-sm whitespace-pre-wrap leading-8">${esc(displayMessage)}</div>
         </div>
 
+        <div id="salesDetail" class="mt-8 border-y py-6"></div>
         <div id="adminAttachment" class="mt-8" aria-live="polite"></div>
 
         <div class="mt-8">
@@ -197,6 +199,7 @@ function renderDetail(item) {
         </div>
     `;
     loadInquiryAttachment(item.public_code);
+    Sales.detail(item);
 }
 
 async function loadInquiryAttachment(code) {

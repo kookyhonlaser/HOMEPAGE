@@ -887,6 +887,7 @@
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 
 <link rel="stylesheet" href="quick-quote.css">
+    <script src="lead-source.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -3438,7 +3439,7 @@
                 processing: '레이저 마킹 임가공 문의',
                 other: '기타 기술 문의'
             };
-            const visibilityMetadata = `[공개항목] 상담유형=${fieldVisibility.inquiryType};닉네임=${fieldVisibility.nickname};업체명=${fieldVisibility.company};성함=${fieldVisibility.name}`;
+            const visibilityMetadata = `[공개항목] 상담유형=${fieldVisibility.inquiryType};닉네임=${fieldVisibility.nickname};업체명=${fieldVisibility.company};성함=${fieldVisibility.name};source=${window.khChannel || 'unknown'}`;
             const messageWithType = `${visibilityMetadata}\n[상담 유형] ${inquiryTypeNames[inquiryType] || '기타 기술 문의'}\n[개인정보 수집·이용 동의] 동의\n\n${message}`;
 
             const { data, error } = await supabaseClient.rpc('submit_inquiry', {

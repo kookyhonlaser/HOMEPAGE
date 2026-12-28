@@ -86,7 +86,7 @@
         if (invalid) { error.textContent = invalid; return; }
         const secret = crypto.randomUUID();
         const message = [
-            '[공개항목] 상담유형=private;닉네임=private;업체명=private;성함=private',
+            '[공개항목] 상담유형=private;닉네임=private;업체명=private;성함=private;source=' + (window.khChannel || 'unknown'),
             '[상담 유형] 레이저 장비 견적 문의',
             '[개인정보 수집·이용 동의] 동의',
             '[간편 견적] ' + model.textContent + ' 가격·납기 문의',

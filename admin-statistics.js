@@ -14,6 +14,7 @@
       <button type="button" data-days="30" class="px-4 py-2 kh-btn-line rounded">최근 30일</button>
     </form>
     <p id="stats-status" role="status" aria-live="polite"></p>
+    <div id="salesReport" class="mb-6 border-y py-5"></div>
     <div id="stats-results"></div>
     <p class="mt-5 text-sm text-slate-500">방문자 수는 하루 동안 같은 브라우저의 중복을 제외한 추정치입니다. 기기 변경·저장소 차단에 따라 달라질 수 있습니다. 조회수는 페이지 열기·메뉴 이동·새로고침을 포함합니다. 관리자 로그인 상태의 브라우저와 식별 가능한 검색로봇·자동화 브라우저는 집계에서 제외합니다. 일부 자동 방문은 식별되지 않을 수 있으며, 기록 시작 전 날짜는 집계 대상이 아닙니다.</p>`;
   document.getElementById('panel').prepend(section);
@@ -31,10 +32,12 @@
   }
   async function load() {
     const request = ++version;
+    section.querySelector('#salesReport').replaceChildren();
     results.replaceChildren();
     if (!authorized) return;
     const span = (new Date(end.value)-new Date(start.value))/86400000;
     if (!Number.isFinite(span) || span<0 || span>365) {status.textContent='시작일과 종료일을 확인하세요. 최대 366일까지 조회할 수 있습니다.';return;}
+    Sales.report(start.value,end.value);
     status.textContent='방문 통계를 불러오는 중입니다…';
     try {
       const {data,error} = await supabaseClient.rpc('get_visit_statistics',{p_start:start.value,p_end:end.value});
