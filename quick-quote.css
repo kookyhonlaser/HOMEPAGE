@@ -1,0 +1,23 @@
+a.kh-quote,button.kh-quote{display:inline-flex;align-items:center;justify-content:center;width:94px;height:33px;padding:0;white-space:nowrap;background:#005bac;color:white;font:600 12px/1 Pretendard,sans-serif;border-radius:2px;letter-spacing:-.02em;vertical-align:middle;align-self:center;text-decoration:none;position:relative}
+.kh-quote:hover{background:#003f7a}
+@media(pointer:coarse){.kh-quote:after{content:"";position:absolute;inset:-5.5px 0}}
+.home-product{display:flex;flex-direction:column}
+.home-product>a{flex:1;color:inherit}
+.home-product .kh-quote{align-self:flex-start;margin-top:14px}
+@media(min-width:1050px){.home-product{position:relative}.home-product .kh-quote{position:absolute;right:16px;bottom:17px}.home-product-more{padding-right:96px}}
+#quickQuote{margin:auto;width:min(510px,94vw);max-height:92dvh;overflow:auto;border:0;padding:clamp(20px,4vw,34px);color:#192330;background:#fff;font-size:15px;line-height:1.5;overscroll-behavior:contain}
+#quickQuote::backdrop{background:rgba(9,21,36,.57)}
+body:has(#quickQuote[open]){overflow:hidden}
+#quickQuote h2{font-size:26px;font-weight:700;letter-spacing:-.04em;margin:4px 0 16px}
+#quickQuote .q-close{position:absolute;right:12px;top:12px;width:44px;height:44px;font-size:26px}
+#quickQuote .q-model{display:block;color:#005bac;font-weight:650;padding-right:30px}
+#quickQuote label,#quickQuote summary{display:block;font-size:14px;font-weight:600;margin:14px 0 0}
+#quickQuote summary{cursor:pointer;color:#005bac;display:list-item}
+#quickQuote :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;padding:10px;border:1px solid #c7d2df;margin-top:6px;background:white;color:#172230;font-size:16px;font-weight:400}
+#quickQuote small{display:block;font-size:13px;color:#556579;margin-top:7px;font-weight:400}
+#quickQuote .q-policy{padding-top:12px;margin-top:16px;border-top:1px solid #dce3eb}
+#quickQuote .q-action{background:#005bac;color:white;padding:13px;width:100%;margin-top:16px;font-weight:600}
+#quickQuote button:disabled{opacity:.65}
+#quickQuote [role=alert]{color:#ad251b;margin-top:8px}
+#quickQuote [hidden]{display:none!important}
+#quickQuote .q-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}

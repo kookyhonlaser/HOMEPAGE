@@ -77,7 +77,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
-</head>
+<link rel="stylesheet" href="quick-quote.css"></head>
 <body>
 <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-100">
     <div class="hidden lg:block border-b border-slate-100 bg-slate-50 text-xs text-slate-500">
@@ -96,7 +96,7 @@
             <a class="hover:text-[var(--kh-blue)]" href="index.html#company">회사소개</a>
             <a class="hover:text-[var(--kh-blue)]" href="index.html#products">제품소개</a>
             <a class="text-[var(--kh-blue)]" href="index.html#applications">레이저 응용</a>
-            <a class="px-5 py-3 rounded-sm kh-btn-primary" href="index.html#contact">상담문의</a>
+            <a class="px-5 py-3 rounded-sm kh-btn-primary" href="index.html?section=inquiry_board">상담문의</a>
         </nav>
     </div>
     <nav class="grid grid-cols-5 lg:hidden border-t border-slate-100 text-sm font-bold text-center bg-white">
@@ -104,7 +104,7 @@
         <a class="py-3" href="index.html#company">회사</a>
         <a class="py-3" href="index.html#products">제품</a>
         <a class="py-3 text-[var(--kh-blue)]" href="index.html#applications">응용</a>
-        <a class="py-3" href="index.html#contact">문의</a>
+        <a class="py-3" href="index.html?section=inquiry_board">문의</a>
     </nav>
 </header>
 <main>
@@ -117,7 +117,7 @@
                     <h1 class="text-4xl md:text-6xl font-black tracking-[-0.06em] leading-tight">SiC 레이저 마킹</h1>
                     <p class="mt-7 text-lg text-slate-300 leading-8 max-w-3xl">SiC처럼 단단하고 표면 반응이 민감한 소재는 장비 이름만으로 판단하기 어렵습니다. 쿠키혼레이저는 샘플 표면 상태, 마킹 크기, 판독 필요 여부를 확인한 뒤 Fiber와 UV 조건을 중심으로 테스트 방향을 잡습니다.</p>
                     <div class="mt-8 flex flex-wrap gap-3"><span class="product-badge">SiC · Ceramic</span><span class="product-badge">Fiber / UV 비교</span><span class="product-badge">미세 문자</span><span class="product-badge">QR · Data Matrix 검토</span></div>
-                    <div class="mt-10 flex flex-wrap gap-3"><a href="index.html#contact" class="px-7 py-4 rounded-sm kh-btn-primary">샘플 테스트 문의</a><a href="#test" class="px-7 py-4 rounded-sm bg-white text-slate-950 font-black hover:bg-slate-100">테스트 기준 보기</a></div>
+                    <div class="mt-10 flex flex-wrap gap-3"><a href="index.html?section=contact&amp;inquiry=sample" class="px-7 py-4 rounded-sm kh-btn-primary">샘플 테스트 문의</a><a class="kh-quote" href="index.html?section=products&amp;category=fiber&amp;quote=sic">가격·납기 문의</a><a href="#test" class="px-7 py-4 rounded-sm bg-white text-slate-950 font-black hover:bg-slate-100">테스트 기준 보기</a></div>
                 </div>
                 <div class="kh-card overflow-hidden rounded-sm bg-white"><img src="applications_precision_marking.png" alt="SiC 세라믹 소재 정밀 레이저 마킹 검토 이미지" class="w-full h-full object-cover"></div>
             </div>
@@ -199,7 +199,7 @@
     <section class="py-20 bg-slate-950 text-white">
         <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1fr_auto] gap-8 items-center">
             <div><div class="section-kicker mb-5">Contact</div><h2 class="text-4xl md:text-5xl font-black tracking-[-0.05em]">SiC 샘플과 마킹 내용을 알려주세요.</h2><p class="mt-5 text-slate-300 leading-8">소재, 마킹 위치, 글자 크기, 코드 판독 여부를 알려주시면 테스트 방향과 장비 구성을 검토하겠습니다.</p></div>
-            <div class="flex flex-wrap gap-3"><a href="index.html#contact" class="px-7 py-4 rounded-sm kh-btn-primary">상담문의 작성</a><a href="qr-datamatrix-laser-marking.html" class="px-7 py-4 rounded-sm bg-white text-slate-950 font-black hover:bg-slate-100">QR·Data Matrix 보기</a></div>
+            <div class="flex flex-wrap gap-3"><a class="kh-quote" href="index.html?section=products&amp;category=fiber&amp;quote=sic">가격·납기 문의</a><a href="qr-datamatrix-laser-marking.html" class="px-7 py-4 rounded-sm bg-white text-slate-950 font-black hover:bg-slate-100">QR·Data Matrix 보기</a></div>
         </div>
     </section>
 </main>
