@@ -115,8 +115,12 @@
         <h3 class="font-bold mt-6 mb-2">페이지별 조회수</h3><table class="w-full text-left"><thead><tr><th class="p-2">페이지</th><th class="p-2">조회수</th></tr></thead><tbody>${pages.map(row=>`<tr class="border-t"><td class="p-2">${escape(names[row.page]||row.page)}</td><td class="p-2">${Number(row.views)}</td></tr>`).join('')}</tbody></table>`;
     } catch (_) {if(request===version) status.textContent='통계를 불러오지 못했습니다. 관리자 로그인 상태를 확인하고 다시 조회해 주세요.';}
   }
-  function sessionChanged(session) {
-    authorized=!!session&&session.user.id===adminId; section.hidden=!authorized;
+  let sessionVersion=0;
+  async function sessionChanged(session) {
+    const seq=++sessionVersion;
+    const allowed=await window.khPermitted(session).catch(()=>false);
+    if(seq!==sessionVersion)return;
+    authorized=allowed&&session.user.id===adminId; section.hidden=!authorized;
     ++version; company.replaceChildren(); sales.replaceChildren(); entries.replaceChildren(); results.replaceChildren(); status.textContent='';
     if(authorized) void load();
   }

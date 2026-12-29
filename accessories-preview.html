@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-LedsbzIecsfKCZX/RFcpCEcLx5/38CRT8U3B4ywxn7Y=' 'sha256-XTBqkRTvSkqRPigMoLM79S60pKMVw0iF1kMXwxBmk/U='; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://kzbchskpscdyzwqqcqhk.supabase.co; media-src 'self' blob:; connect-src 'self' https://kzbchskpscdyzwqqcqhk.supabase.co wss://kzbchskpscdyzwqqcqhk.supabase.co">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <title>레이저 악세사리 페이지 미리보기 | 쿠키혼레이저</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="site-utilities.css?v=sec1">
+    <script src="supabase-2.121.0.js"></script>
     <style>
         :root { --kh-blue:#005bac; --kh-blue-dark:#003f7a; --kh-line:#dbe3ed; --kh-bg:#f3f6fa; --kh-ink:#101827; }
         * { box-sizing:border-box; }
@@ -176,12 +176,13 @@
         const denied = document.getElementById('denied');
         const preview = document.getElementById('preview');
 
+    </script><script src="admin-security.js"></script><script>
         async function applySession(session) {
             checking.hidden = true;
-            const isAdmin = session?.user?.id === ADMIN_ID;
+            const isAdmin = await khPermitted(session);
             denied.hidden = isAdmin;
             preview.hidden = !isAdmin;
-            if (session && !isAdmin) await supabaseClient.auth.signOut();
+
         }
 
         document.getElementById('logoutButton').addEventListener('click', async () => {

@@ -66,7 +66,7 @@ Deno.serve(async (req: Request) => {
         const { error } = await db.from("inquiry_attachment_files").select("inquiry_code", { head: true }).limit(1);
         return json(req, 200, { available: !error });
       }
-      if (!["info", "download"].includes(body.action) || typeof body.code !== "string" ||
+      if (!["info", "download", "scan"].includes(body.action) || typeof body.code !== "string" ||
         !body.code || body.code.length > 80) {
         return json(req, 400, { error: "잘못된 요청입니다." });
       }
@@ -74,6 +74,15 @@ Deno.serve(async (req: Request) => {
       const { data: userData, error: userError } = await db.auth.getUser(token);
       if (userError || userData.user?.id !== adminId) {
         return json(req, 403, { error: "관리자 권한이 필요합니다." });
+      }
+      const viewer = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, {
+        global: { headers: { Authorization: 'Bearer ' + token } },
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const state = await viewer.rpc('kh_scan_state', { p_code: body.code });
+      if (state.error) return json(req, 403, { error: '관리자 인증을 확인하세요.' });
+      if (body.action === 'download' && state.data !== 'checked') {
+        return json(req, 403, { error: '검사를 통과한 파일만 다운로드할 수 있습니다.' });
       }
       const { data: file, error: lookupError } = await db.from("inquiry_attachment_files")
         .select("object_path, original_name").eq("inquiry_code", body.code).maybeSingle();

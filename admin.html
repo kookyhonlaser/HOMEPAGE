@@ -4,15 +4,15 @@
 <html lang="ko">
 <head>
     <!-- kookyhon v6 admin no default email -->
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-HWWIypTnZCgwlKKlJ4uFFyTpKLc7M3rH4eNx12za13o=' 'sha256-Airu4uC90nHffUolfHJpYYpgBpUg6HU73pvGQvcNZaI=' 'sha256-H2oZp4hQSAMRABmKocdKr7IS52/2sQiNwgPP6BQ6vDk='; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://kzbchskpscdyzwqqcqhk.supabase.co; media-src 'self' blob:; connect-src 'self' https://kzbchskpscdyzwqqcqhk.supabase.co wss://kzbchskpscdyzwqqcqhk.supabase.co">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
     <meta name="description" content="쿠키혼레이저 담당자가 상담 문의와 영업 진행 내역을 관리하는 로그인 페이지입니다.">
     <title>문의 관리자 - 쿠키혼레이저</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="site-utilities.css?v=sec1">
+    <script src="supabase-2.121.0.js"></script>
     <script>
         const SUPABASE_URL = 'https://kzbchskpscdyzwqqcqhk.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_WBqZIpbSfr1_J1xieoIzzA_R9AWhzJu';
@@ -106,10 +106,10 @@
             <form onsubmit="login(); return false;" class="mt-8 space-y-4">
                 <input id="adminPassword" name="adminPassword" type="password" placeholder="관리자 비밀번호" autocomplete="current-password" autofocus class="w-full p-4 border border-slate-300 rounded-sm">
                 <button type="submit" class="w-full py-4 kh-btn-primary rounded-sm">로그인</button>
-            </form>
+            <p id="loginMessage" role="alert"></p></form>
         </section>
 
-        <section id="panel" class="hidden">
+        <section id="panel" class="hidden"><aside class="border p-4 mb-5"><button id="enrollMfa" class="kh-btn-line p-2">인증 앱 등록</button><p id="securityCounts" class="mt-3 text-sm" role="status"></p></aside>
             <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-8">
                 <div>
                     <h1 class="text-4xl font-black tracking-[-0.05em]">상담문의 목록</h1>
@@ -167,41 +167,6 @@ const ADMIN_EMAIL = 'owen@kooky.co.kr';
 const ADMIN_ID = '3be6094d-994e-4f8a-95db-7eb0cf602e32';
 let currentFilter = 'all';
 let allItems = [];
-
-async function checkSession() {
-    const { data } = await supabaseClient.auth.getSession();
-    if (data.session?.user?.id === ADMIN_ID) {
-        document.getElementById('loginBox').classList.add('hidden');
-        document.getElementById('panel').classList.remove('hidden');
-        document.getElementById('loginInfo').innerText = `${data.session.user.email} 계정으로 로그인 중`;
-        await loadInquiries('all');
-    } else if (data.session) {
-        await supabaseClient.auth.signOut();
-    }
-}
-
-async function login() {
-    const email = ADMIN_EMAIL;
-    const password = document.getElementById('adminPassword').value;
-    if (!password) {
-        alert('관리자 비밀번호를 입력해 주세요.');
-        return;
-    }
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-    if (error) {
-        alert(error.message || '로그인에 실패했습니다.');
-        return;
-    }
-    if (data.user?.id !== ADMIN_ID) {
-        await supabaseClient.auth.signOut();
-        alert('관리자 계정만 접속할 수 있습니다.');
-        return;
-    }
-    document.getElementById('loginBox').classList.add('hidden');
-    document.getElementById('panel').classList.remove('hidden');
-    document.getElementById('loginInfo').innerText = `${data.user.email} 계정으로 로그인 중`;
-    await loadInquiries('all');
-}
 
 async function logout() {
     await supabaseClient.auth.signOut();
@@ -281,10 +246,12 @@ function renderCounts() {
     document.getElementById('countAnswered').innerText = allItems.filter(i => i.status === 'answered').length;
 }
 
-checkSession();
+
 </script>
+<script src="admin-security.js"></script>
+<script>khStart()</script>
 <link rel="stylesheet" href="company-report.css">
 <script src="company-report.js" defer></script>
-<script src="admin-statistics.js?v=company1" defer></script>
+<script src="admin-statistics.js?v=sec1" defer></script>
 </body>
 </html>

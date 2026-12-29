@@ -52,7 +52,7 @@
     <!-- kookyhon v5 public board -->
     <!-- kookyhon v4 inquiry board -->
     <!-- kookyhon v3 admin link -->
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-GBOyoCCsDKvPzKogBo2yuSW0SdnAL0SeGFVrJSlLrcE=' 'sha256-mGcJD6UM2AkAQ8CGuf69eArHy90unomMSpJWLxcBu8Y=' 'sha256-7JEDNK3btO1uww9mC/gE1Lu9c8lQxQJ1IGARePhKHiA='; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://kzbchskpscdyzwqqcqhk.supabase.co; media-src 'self' blob:; connect-src 'self' https://kzbchskpscdyzwqqcqhk.supabase.co wss://kzbchskpscdyzwqqcqhk.supabase.co">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>유리·금속·플라스틱 레이저 마킹 및 바코드·DPM 코드 마킹 | 쿠키혼레이저</title>
     <meta name="description" content="유리 마킹, 금속 마킹, 스테인리스 마킹, 알루미늄 마킹, 플라스틱 레이저 마킹과 바코드 레이저 마킹, DPM 코드 마킹, 레이저 마킹 샘플 테스트를 제공하는 산업용 레이저 전문기업입니다.">
@@ -67,7 +67,7 @@
     <meta property="og:image" content="https://www.kooky.co.kr/prisa_e_main_visual.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="site-utilities.css?v=sec1">
     <style>
         /* 홈의 이전 사례 미리보기는 전용 적용사례 탭으로 대체합니다. */
         #home_case_preview { display: none !important; }
@@ -3247,7 +3247,7 @@
         </div>
     </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-2.121.0.js"></script>
     <script>
         function showSection(id) {
             document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active'));

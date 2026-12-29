@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'sha256-HWWIypTnZCgwlKKlJ4uFFyTpKLc7M3rH4eNx12za13o=' 'sha256-3DL5OeBjNaNhTAOHr2RJ4DUHe6MktgaRm40mXxDh62o='; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https://kzbchskpscdyzwqqcqhk.supabase.co; media-src 'self' blob:; connect-src 'self' https://kzbchskpscdyzwqqcqhk.supabase.co wss://kzbchskpscdyzwqqcqhk.supabase.co">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>문의 상세 - 쿠키혼레이저</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="site-utilities.css?v=sec1">
+    <script src="supabase-2.121.0.js"></script>
     <script>
         const SUPABASE_URL = 'https://kzbchskpscdyzwqqcqhk.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_WBqZIpbSfr1_J1xieoIzzA_R9AWhzJu';
@@ -115,6 +115,7 @@
         </section>
     </main>
 
+<script src="admin-security.js"></script>
 <script src="sales.js?v=ai1"></script>
 <script>
 const params = new URLSearchParams(location.search);
@@ -122,7 +123,7 @@ const inquiryId = Number(params.get('id'));
 
 async function checkSessionAndLoad() {
     const { data } = await supabaseClient.auth.getSession();
-    if (data.session?.user?.id !== '3be6094d-994e-4f8a-95db-7eb0cf602e32') {
+    if (!await khPermitted(data.session)) {
         document.getElementById('loginNotice').classList.remove('hidden');
         return;
     }
@@ -215,6 +216,12 @@ async function loadInquiryAttachment(code) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'px-5 py-3 kh-btn-line rounded-sm';
+    const scan = await supabaseClient.rpc('kh_scan_state',{p_code:code});
+    if(scan.error || scan.data !== 'checked'){
+        const note=document.createElement('p');
+        note.textContent=scan.error?'검사 상태를 확인할 수 없습니다.':scan.data==='blocked'?'보안 검사에서 차단된 파일입니다.':'검사 대기 중입니다. 백업 PC에서 검사 후 새로고침하세요.';
+        box.replaceChildren(heading,note);return;
+    }
     button.textContent = data.name + ' 다운로드';
     button.addEventListener('click', async () => {
         button.disabled = true;
