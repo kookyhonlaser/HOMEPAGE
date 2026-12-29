@@ -152,4 +152,9 @@
       <video:publication_date>2026-12-10T18:28:20+09:00</video:publication_date>
     </video:video>
   </url>
+  <url>
+    <loc>https://www.kooky.co.kr/infinitemarker4.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

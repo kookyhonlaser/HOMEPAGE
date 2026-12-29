@@ -12,6 +12,8 @@ SECTIONS = {
     'products': ['prisa', 'prisa-e', 'prisa-c', 'prisa-3d', 'prisa-uv', 'bpd', 'uv-stand',
                  'laser-marking-machine', 'fiber-laser-marking-machine',
                  'uv-laser-marking-machine', 'co2-laser-marking-machine'],
+    'software': ['infinitemarker4'],
+    'inquiry_board': ['inquiry-check', 'public-inquiries'],
     'applications': ['3d-laser-marking', 'fly-laser-marking', 'case-vision-position-inspection',
                      'qr-datamatrix-laser-marking', 'case-automotive-dpm-grade-b',
                      'sic-laser-marking', 'laser-marking-automation', 'video-vision-inspection',
@@ -22,12 +24,14 @@ SECTIONS = {
 sections = {slug: key for key, slugs in SECTIONS.items() for slug in slugs}
 source = HEADER.search((ROOT / 'index.html').read_text(encoding='utf8'))[0]
 source = re.sub(r' aria-current="(?:page|true)"', '', source)
-for loc in ET.parse(ROOT / 'sitemap.xml').iterfind('.//{*}loc'):
-    path = ROOT / (loc.text.split('/')[-1] or 'index.html')
+paths = [ROOT / (loc.text.split('/')[-1] or 'index.html')
+         for loc in ET.parse(ROOT / 'sitemap.xml').iterfind('.//{*}loc')]
+for path in paths + [ROOT / 'inquiry-check.html', ROOT / 'public-inquiries.html']:
     section = sections[path.stem]
     html = path.read_bytes().decode('utf8')
     header = source.replace(f'data-section="{section}"', f'data-section="{section}" aria-current="true"')
-    header = header.replace(f'href="{path.name}"', f'href="{path.name}" aria-current="page"')
+    if section != "software":
+        header = header.replace(f'href="{path.name}"', f'href="{path.name}" aria-current="page"')
     updated, count = HEADER.subn(lambda m: header.replace('\n', '\r\n') if '\r\n' in m[0] else header, html)
     assert count == 1, path
     if 'href="site-header.css"' not in updated:

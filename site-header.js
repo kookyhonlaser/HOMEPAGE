@@ -43,6 +43,6 @@
     dropdown.addEventListener('focusout', e => {
         if (!dropdown.contains(e.relatedTarget)) dropdown.classList.remove('dismissed');
     });
-    matchMedia('(min-width:1200px)').addEventListener('change', closeMenu);
-    window.addEventListener('pageshow', closeMenu);
+    matchMedia('(min-width:1200px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+    window.addEventListener('pageshow', event => { if (event.persisted) closeMenu(); });
 })();
