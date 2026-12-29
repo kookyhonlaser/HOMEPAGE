@@ -54,3 +54,11 @@
 .site-menu-panel details a{display:block;padding:9px;color:#005bac;font-size:15px}
 @media(max-width:1000px){.lt-directory{grid-template-columns:repeat(2,1fr)}.lt .lt-hero,.lt .lt-movie{grid-template-columns:1fr;gap:25px}.lt-hero>div:first-child{padding:0}.lt .lt-grid{gap:16px}.lt .lt-path{padding-bottom:22px}.lt .lt-hero{padding-bottom:34px}}
 @media(max-width:720px){.lt .lt-grid,.lt-notes>div{grid-template-columns:1fr}.lt .lt-grid{gap:32px}.lt .lt-strip{padding:22px}.lt .lt-btn{padding:10px 13px;font-size:15px}.lt p{font-size:16px}.lt-notes>div:first-child{display:none}.lt-notes>div{padding:12px 0}.lt-notes :is(dt,dd){padding:4px 0}.lt-notes dd:last-child:before{content:'준비 자료 · '}.lt .lt-row{padding-top:28px}.lt .lt-title{font-size:30px}.lt-directory{grid-template-columns:1fr}.lt-directory a{padding:12px 0}.lt-hero .lt-actions{margin-top:20px}}
+
+.model-links{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center;padding:22px 0;border-bottom:1px solid #d6e0eb;font-size:16px;color:#172435}
+.model-links a{color:#005bac;font-weight:600;padding:5px 0}
+.model-links a:hover{text-decoration:underline}
+.lt .model-spec{border-collapse:collapse;width:100%;font-size:16px;margin-bottom:36px;text-align:left}
+.model-spec :is(th,td){padding:13px 16px;border-bottom:1px solid #d6e0eb;overflow-wrap:anywhere}
+.model-spec th{width:29%;font-weight:600;background:#f4f7fa}
+@media(max-width:640px){.model-links strong{width:100%}.model-links{gap:6px 18px}.lt .model-spec{font-size:14px;word-break:normal}.model-spec :is(th,td){padding:10px 7px}}
