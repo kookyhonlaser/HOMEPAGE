@@ -69,7 +69,7 @@
         }
 
     </style>
-    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "QR·Data Matrix 레이저 마킹", "provider": {"@type": "Organization", "name": "쿠키혼레이저㈜", "url": "https://www.kooky.co.kr/"}, "description": "제품 이력 추적을 위한 QR 코드, Data Matrix, 바코드, 시리얼, LOT 정보를 레이저 마킹하고 판독 및 검사 조건을 함께 검토합니다.", "areaServed": "KR", "url": "https://www.kooky.co.kr/qr-datamatrix-laser-marking.html", "image": "https://www.kooky.co.kr/applications_serial_code.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.kooky.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "레이저 응용", "item": "https://www.kooky.co.kr/#applications"}, {"@type": "ListItem", "position": 3, "name": "QR·Data Matrix 레이저 마킹", "item": "https://www.kooky.co.kr/qr-datamatrix-laser-marking.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "QR 코드와 Data Matrix를 모두 마킹할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "가능합니다. 제품 크기, 소재, 코드 크기, 판독 거리, 카메라 조건에 맞춰 QR, Data Matrix, 바코드, 문자 시리얼을 검토할 수 있습니다."}}, {"@type": "Question", "name": "시리얼 번호나 LOT 번호를 자동으로 바꿔 마킹할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "날짜, LOT, 시리얼, 모델명 등 가변 데이터를 마킹할 수 있으며, 현장 시스템 연동 여부는 사용하는 데이터 형식과 통신 방식에 따라 검토합니다."}}, {"@type": "Question", "name": "마킹 후 판독 검사까지 자동화할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "가능합니다. 비전 카메라를 이용해 코드 판독, 위치 확인, 누락 여부, OK/NG 판정을 공정에 맞춰 구성할 수 있습니다."}}]}]</script>
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "QR·Data Matrix 레이저 마킹", "provider": {"@type": "Organization", "name": "쿠키혼레이저㈜", "url": "https://www.kooky.co.kr/"}, "description": "제품 이력 추적을 위한 QR 코드, Data Matrix, 바코드, 시리얼, LOT 정보를 레이저 마킹하고 판독 및 검사 조건을 함께 검토합니다.", "areaServed": "KR", "url": "https://www.kooky.co.kr/qr-datamatrix-laser-marking.html", "image": "https://www.kooky.co.kr/applications_serial_code.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.kooky.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "레이저 응용", "item": "https://www.kooky.co.kr/#applications"}, {"@type": "ListItem", "position": 3, "name": "QR·Data Matrix 레이저 마킹", "item": "https://www.kooky.co.kr/qr-datamatrix-laser-marking.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "QR과 Data Matrix 중 어떤 것을 써야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "공간이 작고 생산 추적용 정보가 많다면 Data Matrix를 검토하는 경우가 많고, 일반 사용자 인식이나 링크 연결이 필요하면 QR을 검토합니다. 최종 선택은 코드 크기와 판독 환경을 보고 판단합니다."}}, {"@type": "Question", "name": "시리얼 번호를 자동으로 증가시킬 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "가능합니다. 시작 번호, 자리수, 증가 규칙, 날짜 또는 LOT 조합 방식에 맞춰 가변 데이터 마킹을 검토할 수 있습니다."}}]}]</script>
 
     <!-- kookyhon v60 font style: Pretendard + Montserrat + Exo 2 -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
@@ -81,6 +81,7 @@
 <link rel="stylesheet" href="laser-tech.css"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
 <link rel="stylesheet" href="site-header.css">
 <script src="site-header.js" defer></script>
+    <link rel="stylesheet" href="catalog.css?v=1">
 </head>
 <body>
 <header class="site-header">
@@ -142,75 +143,57 @@
         </div>
     </header>
 <main>
-    <section class="bg-slate-950 text-white py-20 md:py-28">
+    <section class="bg-slate-950 text-white py-12 md:py-20">
         <div class="max-w-7xl mx-auto px-6">
             <div class="breadcrumb text-sm text-slate-400 mb-7"><a href="index.html">홈</a> <span class="px-2">/</span> <a href="index.html#applications">레이저 응용</a> <span class="px-2">/</span> <span>QR·Data Matrix 레이저 마킹</span></div>
             <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-12 items-center">
                 <div>
 
-                    <h1 class="text-4xl md:text-6xl font-black tracking-[-0.06em] leading-tight">QR·Data Matrix 레이저 마킹</h1>
-                    <p class="mt-7 text-lg text-slate-300 leading-8 max-w-3xl">날짜, LOT, 시리얼, 모델명 같은 생산 정보를 제품에 직접 마킹해 이력 추적에 활용합니다. 쿠키혼레이저는 코드 마킹뿐 아니라 판독, 위치 보정, OK/NG 검사까지 공정 조건에 맞춰 함께 검토합니다.</p>
-                    <div class="mt-8 flex flex-wrap gap-3"><span class="product-badge">QR Code</span><span class="product-badge">Data Matrix</span><span class="product-badge">Serial · LOT</span><span class="product-badge">Vision Check</span></div>
-                    <div class="mt-10 flex flex-wrap gap-3"><a class="kh-quote" href="index.html?section=products&amp;category=fiber&amp;quote=code">가격·납기 문의</a><a href="#spec" class="px-7 py-4 rounded-sm bg-white text-slate-950 font-black hover:bg-slate-100">검토 항목 보기</a></div>
+                    <h1 class="text-4xl md:text-6xl font-semibold tracking-[-0.035em] leading-tight">QR·Data Matrix <span style="display:inline-block">레이저 마킹</span></h1>
+                    <p class="mt-7 text-lg text-slate-300 leading-8 max-w-3xl">같은 크기의 코드라도 담을 문자가 늘면 한 칸의 크기가 작아집니다. 가장 긴 일련번호가 들어간 상태에서 실제 판독기로 읽히는지 확인합니다.</p>
+
+                    <div class="mt-10 flex flex-wrap gap-3"><a class="kh-quote" href="index.html?section=products&amp;category=fiber&amp;quote=code">가격·납기 문의</a><a href="#spec" class="px-7 py-4 rounded-sm bg-white text-slate-950 font-semibold hover:bg-slate-100">검토 항목 보기</a></div>
                 </div>
                 <div class="kh-card overflow-hidden rounded-sm bg-white"><img src="applications_serial_code.png" alt="QR Data Matrix 시리얼 레이저 마킹 이미지" class="w-full h-full object-cover"></div>
             </div>
         </div>
     </section>
 
-    <section class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-6">
 
-            <h2 class="text-4xl md:text-5xl font-black tracking-[-0.05em]">코드는 마킹 품질과 판독 조건을 함께 봐야 합니다.</h2>
-            <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="kh-card-soft p-6 rounded-sm"><div class="text-sm font-black text-[var(--kh-blue)]">가변 데이터</div><p class="mt-3 text-slate-600 leading-7">날짜, LOT, 시리얼 번호를 규칙에 맞춰 자동 증가 또는 변경할 수 있습니다.</p></div>
-                <div class="kh-card-soft p-6 rounded-sm"><div class="text-sm font-black text-[var(--kh-blue)]">2D 코드 마킹</div><p class="mt-3 text-slate-600 leading-7">QR Code와 Data Matrix를 제품 크기와 판독 조건에 맞춰 검토합니다.</p></div>
-                <div class="kh-card-soft p-6 rounded-sm"><div class="text-sm font-black text-[var(--kh-blue)]">판독 검사</div><p class="mt-3 text-slate-600 leading-7">카메라 판독, 누락 검사, 위치 확인, OK/NG 판정을 함께 구성할 수 있습니다.</p></div>
-                <div class="kh-card-soft p-6 rounded-sm"><div class="text-sm font-black text-[var(--kh-blue)]">시스템 연동</div><p class="mt-3 text-slate-600 leading-7">사용 중인 데이터 형식과 통신 방식에 따라 생산 시스템 연동을 검토합니다.</p></div>
-            </div>
-        </div>
-    </section>
-    <section class="py-20 bg-white">
+    <section class="py-12 md:py-16 bg-white">
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid lg:grid-cols-[.9fr_1.1fr] gap-12 items-start">
                 <div>
 
-                    <h2 class="text-4xl font-black tracking-[-0.05em]">실제 Data Matrix 마킹 예시</h2>
-                    <p class="mt-5 text-slate-600 leading-8">아래 예시는 서로 다른 재질과 형상의 부품에 Data Matrix 또는 코드 마킹을 적용한 이미지입니다. 마킹 상태가 또렷하게 보이고 실제 제품에 잘 적용된 예시처럼 보이도록 정리했습니다.</p>
-                    <div class="mt-7 space-y-3 text-slate-700 leading-7">
-                        <p>· 예시 1 : 원통형 블랙 부품의 고대비 Data Matrix 마킹</p>
-                        <p>· 예시 2 : 실버 금속 표면의 미세 Data Matrix 마킹</p>
-                        <p>· 예시 3 : 곡면 블랙 부품의 2D 코드 마킹 예시</p>
-                        <p>· 예시 4 : 정밀 가공 부품의 실제 Data Matrix 마킹 예시</p>
-                    </div>
+                    <h2 class="text-4xl font-semibold tracking-[-0.035em]">표면에 따른 코드 마킹</h2><p class="mt-5 text-slate-600 leading-8">검은 원통에서는 밝은 셀과 바탕의 대비를, 금속 표면에서는 빛이 반사되는 부분의 경계를 살펴보세요. 곡면은 코드 양쪽 끝까지 한 화면에 들어오는지도 중요합니다.</p>
 
                 </div>
                 <div class="grid md:grid-cols-2 gap-6">
                     <article class="kh-card rounded-sm overflow-hidden bg-white">
                         <figure class="sample-photo"><img src="datamatrix-sample-cylinder-black.png" alt="원통형 블랙 부품에 마킹된 Data Matrix 예시"></figure>
-                        <div class="p-5"><h3 class="text-lg font-black">블랙 원통 부품</h3><p class="mt-2 text-slate-600 leading-7">어두운 표면에서도 마킹이 또렷하게 보이도록 정리한 예시입니다.</p></div>
+                        <div class="p-5"><h3 class="text-lg font-semibold">블랙 원통 부품</h3><p class="mt-2 text-slate-600 leading-7">검은 바탕에 밝게 새긴 Data Matrix입니다.</p></div>
                     </article>
                     <article class="kh-card rounded-sm overflow-hidden bg-white">
                         <figure class="sample-photo"><img src="datamatrix-sample-metal-silver.png" alt="실버 금속 표면에 마킹된 Data Matrix 예시"></figure>
-                        <div class="p-5"><h3 class="text-lg font-black">실버 금속 표면</h3><p class="mt-2 text-slate-600 leading-7">미세한 금속 표면 마킹 상태를 보여주는 Data Matrix 예시입니다.</p></div>
+                        <div class="p-5"><h3 class="text-lg font-semibold">실버 금속 표면</h3><p class="mt-2 text-slate-600 leading-7">금속 표면에 배열된 작은 셀의 경계가 보입니다.</p></div>
                     </article>
                     <article class="kh-card rounded-sm overflow-hidden bg-white">
                         <figure class="sample-photo"><img src="datamatrix-sample-curved-black-qr.png" alt="곡면 블랙 부품에 마킹된 2D 코드 예시"></figure>
-                        <div class="p-5"><h3 class="text-lg font-black">곡면 부품 마킹</h3><p class="mt-2 text-slate-600 leading-7">곡면 형상 부품에도 코드가 안정적으로 적용된 느낌을 전달하는 예시입니다.</p></div>
+                        <div class="p-5"><h3 class="text-lg font-semibold">곡면 부품 마킹</h3><p class="mt-2 text-slate-600 leading-7">부품의 곡면을 따라 2차원 코드를 새겼습니다.</p></div>
                     </article>
                     <article class="kh-card rounded-sm overflow-hidden bg-white">
                         <figure class="sample-photo"><img src="datamatrix-sample-inspection-green-222548712000450.png" alt="정밀 가공 부품에 마킹된 실제 Data Matrix 예시"></figure>
-                        <div class="p-5"><h3 class="text-lg font-black">정밀 가공 부품 마킹</h3><p class="mt-2 text-slate-600 leading-7">실제 가공 부품 표면에 Data Matrix와 추적 번호가 함께 표시된 예시입니다.</p></div>
+                        <div class="p-5"><h3 class="text-lg font-semibold">정밀 가공 부품 마킹</h3><p class="mt-2 text-slate-600 leading-7">코드 옆에 추적 번호를 함께 새겨 눈으로도 번호를 대조할 수 있습니다.</p></div>
                     </article>
                 </div>
             </div>
         </div>
     </section>
-    <section id="spec" class="seo-anchor py-20 bg-[var(--kh-bg)]">
+    <section id="spec" class="seo-anchor py-12 md:py-16 bg-[var(--kh-bg)]">
         <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[420px_1fr] gap-12 items-start">
             <div>
 
-                <h2 class="text-4xl font-black tracking-[-0.05em]">검토 항목</h2>
+                <h2 class="text-4xl font-semibold tracking-[-0.035em]">검토 항목</h2>
                 <p class="mt-5 text-slate-600 leading-8">코드 마킹은 소재, 코드 크기, 판독 카메라, 조명, 생산 속도에 따라 결과가 달라집니다.</p>
             </div>
             <div class="kh-card rounded-sm overflow-hidden bg-white"><div class="overflow-x-auto"><table class="w-full spec-table min-w-[720px]"><tbody>
@@ -222,39 +205,30 @@
             </tbody></table></div></div>
         </div>
     </section>
-    <section class="py-20 bg-white">
+    <section class="py-12 md:py-16 bg-white">
         <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1fr_1fr] gap-10 items-start">
             <div>
 
-                <h2 class="text-4xl font-black tracking-[-0.05em]">생산 데이터 흐름에 맞춘 구성</h2>
-                <p class="mt-5 text-slate-600 leading-8">단순히 코드를 찍는 것에서 끝나지 않고, 어떤 데이터가 들어오고 어떤 기준으로 판독해야 하는지까지 확인해야 안정적인 추적 관리가 가능합니다.</p>
-                <div class="mt-7 flex flex-wrap gap-3"><a href="laser-marking-automation.html" class="kh-btn-line px-5 py-3 rounded-sm">자동화 구성 보기</a></div>
+                <h2 class="text-4xl font-semibold tracking-[-0.035em]">일련번호 발행과 판독</h2>
+                <p class="mt-5 text-slate-600 leading-8">생산 지시의 일련번호와 마킹 후 읽은 값이 일치하는지 대조합니다.</p>
+                <div class="mt-7 flex flex-wrap gap-3"><a href="laser-marking-automation.html" class="kh-btn-line px-5 py-3 rounded-sm">자동화 구성 보기</a><a class="kh-btn-line px-5 py-3" href="video-fly-data-matrix.html">이송 중 코드 마킹 영상 · 7초</a></div>
             </div>
             <div class="space-y-4">
-                <div class="kh-card-soft p-6 rounded-sm"><h3 class="text-xl font-black">데이터 생성</h3><p class="mt-3 text-slate-600 leading-7">날짜, LOT, 시리얼, 모델명을 직접 입력하거나 외부 파일/시스템에서 불러옵니다.</p></div>
-                <div class="kh-card-soft p-6 rounded-sm"><h3 class="text-xl font-black">레이저 마킹</h3><p class="mt-3 text-slate-600 leading-7">소재에 맞는 레이저 조건으로 코드와 문자를 제품 표면에 마킹합니다.</p></div>
-                <div class="kh-card-soft p-6 rounded-sm"><h3 class="text-xl font-black">판독·검사</h3><p class="mt-3 text-slate-600 leading-7">카메라로 코드 판독, 누락 여부, 위치, 품질 상태를 확인합니다.</p></div>
-                <div class="kh-card-soft p-6 rounded-sm"><h3 class="text-xl font-black">이력 관리</h3><p class="mt-3 text-slate-600 leading-7">검사 결과와 생산 데이터를 현장 기준에 맞춰 저장하거나 연동합니다.</p></div>
+                <div class="kh-card-soft p-6 rounded-sm"><h3 class="text-xl font-semibold">데이터 생성</h3><p class="mt-3 text-slate-600 leading-7">날짜, LOT, 시리얼, 모델명을 직접 입력하거나 외부 파일/시스템에서 불러옵니다.</p></div>
+                <div class="kh-card-soft p-6 rounded-sm"><h3 class="text-xl font-semibold">레이저 마킹</h3><p class="mt-3 text-slate-600 leading-7">소재에 맞는 레이저 조건으로 코드와 문자를 제품 표면에 마킹합니다.</p></div>
+                <div class="kh-card-soft p-6 rounded-sm"><h3 class="text-xl font-semibold">판독·검사</h3><p class="mt-3 text-slate-600 leading-7">카메라로 코드 판독, 누락 여부, 위치, 품질 상태를 확인합니다.</p></div>
+                <div class="kh-card-soft p-6 rounded-sm"><h3 class="text-xl font-semibold">이력 관리</h3><p class="mt-3 text-slate-600 leading-7">검사 결과와 생산 데이터를 현장 기준에 맞춰 저장하거나 연동합니다.</p></div>
             </div>
         </div>
     </section>
 
-    <section class="py-20 bg-white">
+    <section class="py-12 md:py-16 bg-white">
         <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[420px_1fr] gap-12">
-            <div><h2 class="text-4xl font-black tracking-[-0.05em]">자주 묻는 질문</h2><p class="mt-5 text-slate-600 leading-8">코드 종류와 데이터 규칙을 알려주시면 마킹 방식과 검사 구성을 검토합니다.</p></div>
-            <div class="space-y-4">
-                <details class="kh-card p-6 rounded-sm"><summary class="font-black cursor-pointer text-lg">QR·데이터매트릭스 마킹기 가격과 납기는 어떻게 확인하나요?</summary>
-                    <p class="mt-4 text-slate-600 leading-8">코드 크기와 데이터 길이, 소재, 판독 검사 여부를 알려주세요. 인식 검증과 생산 데이터 연동이 필요한지 함께 검토합니다. 기본 구성과 추가 옵션을 정한 뒤 예상 납기를 안내합니다.</p>
-                    </details>
-                <details class="kh-card p-6 rounded-sm"><summary class="font-black cursor-pointer text-lg">QR과 Data Matrix 중 어떤 것을 써야 하나요?</summary><p class="mt-4 text-slate-600 leading-8">공간이 작고 생산 추적용 정보가 많다면 Data Matrix를 검토하는 경우가 많고, 일반 사용자 인식이나 링크 연결이 필요하면 QR을 검토합니다. 최종 선택은 코드 크기와 판독 환경을 보고 판단합니다.</p></details>
-                <details class="kh-card p-6 rounded-sm"><summary class="font-black cursor-pointer text-lg">시리얼 번호를 자동으로 증가시킬 수 있나요?</summary><p class="mt-4 text-slate-600 leading-8">가능합니다. 시작 번호, 자리수, 증가 규칙, 날짜 또는 LOT 조합 방식에 맞춰 가변 데이터 마킹을 검토할 수 있습니다.</p></details>
-                <details class="kh-card p-6 rounded-sm"><summary class="font-black cursor-pointer text-lg">마킹 후 카메라 판독까지 가능한가요?</summary><p class="mt-4 text-slate-600 leading-8">가능합니다. 코드 판독, 누락 검사, 위치 검사, OK/NG 판정, 생산 데이터 저장까지 공정 조건에 맞춰 구성할 수 있습니다.</p></details>
-            </div>
-        </div>
-    </section>
-    <section class="py-20 bg-slate-950 text-white">
+            <div><h2 class="text-4xl font-semibold tracking-[-0.035em]">자주 묻는 질문</h2></div><div class="space-y-4"><details class="kh-card p-6 rounded-sm"><summary class="font-semibold cursor-pointer text-lg">QR과 Data Matrix 중 어떤 것을 써야 하나요?</summary><p class="mt-4 text-slate-600 leading-8">공간이 작고 생산 추적용 정보가 많다면 Data Matrix를 검토하는 경우가 많고, 일반 사용자 인식이나 링크 연결이 필요하면 QR을 검토합니다. 최종 선택은 코드 크기와 판독 환경을 보고 판단합니다.</p></details><details class="kh-card p-6 rounded-sm"><summary class="font-semibold cursor-pointer text-lg">시리얼 번호를 자동으로 증가시킬 수 있나요?</summary><p class="mt-4 text-slate-600 leading-8">가능합니다. 시작 번호, 자리수, 증가 규칙, 날짜 또는 LOT 조합 방식에 맞춰 가변 데이터 마킹을 검토할 수 있습니다.</p></details></div></div></section>
+
+    <section class="py-12 md:py-16 bg-slate-950 text-white">
         <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1fr_auto] gap-8 items-center">
-            <div><h2 class="text-4xl md:text-5xl font-black tracking-[-0.05em]">마킹할 코드와 데이터 규칙을 알려주세요.</h2><p class="mt-5 text-slate-300 leading-8">같은 면적에 더 많은 데이터를 담으면 코드 한 칸이 작아질 수 있습니다. 가장 긴 데이터 예시와 허용 면적, 판독 거리를 함께 보내주시면 실제 소재에서 셀 경계와 대비를 확인합니다.</p></div>
+            <div><h2 class="text-4xl md:text-5xl font-semibold tracking-[-0.035em]">코드 판독 시험</h2><p class="mt-5 text-slate-300 leading-8">가장 긴 데이터 예시와 허용 면적, 판독 거리를 함께 보내주시면 실제 소재에서 셀 경계와 대비를 확인합니다.</p></div>
             <div class="flex flex-wrap gap-3"><a class="kh-quote" href="index.html?section=products&amp;category=fiber&amp;quote=code">가격·납기 문의</a><a href="index.html?section=contact&amp;inquiry=sample" class="px-6 py-4 bg-white text-slate-950">코드 샘플 테스트 →</a></div>
         </div>
     </section><div class="lt"><nav class="model-links" aria-label="관련 공정"><strong>관련 공정</strong><a href="case-automotive-dpm-grade-b.html">자동차 부품 DPM 마킹</a><a href="fly-laser-marking.html">플라잉 레이저 마킹</a><a href="sic-laser-marking.html">SiC 웨이퍼 마킹</a></nav></div></main>
