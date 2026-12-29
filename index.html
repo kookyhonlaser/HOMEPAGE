@@ -104,20 +104,6 @@
         a, button { transition: all .2s ease; }
         .page-section { display: none; }
         .page-section.active { display: block; }
-        .nav-link.active { color: var(--kh-blue); }
-        .nav-link.active::after { transform: scaleX(1); }
-        .nav-link::after {
-            content: '';
-            display: block;
-            width: 100%;
-            height: 2px;
-            background: var(--kh-blue);
-            margin-top: 6px;
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform .2s ease;
-        }
-        .nav-link:hover::after { transform: scaleX(1); }
         .case-filter-btn.active {
             color: #ffffff;
             background: var(--kh-blue);
@@ -650,47 +636,7 @@
         .home-contact .home-actions { margin-top: 0; }
         /* Site header and inquiry layout */
         body { margin: 0; }
-        header.site-header { position: sticky; top: 0; left: auto; right: auto; background: #fff; border-bottom: 1px solid #dce2e8; box-shadow: none; }
-        .site-header .site-width { width: min(calc(100% - 48px), 1320px); margin-inline: auto; }
-        .site-utility { background: #f4f6f8; border-bottom: 1px solid #e5e9ed; color: #566271; font-size: 12px; }
-        .site-utility .site-width { min-height: 30px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-        .site-utility-contact { display: flex; gap: 20px; }
-        .site-header-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; position: relative; }
-        .site-brand { display: inline-flex; align-items: center; gap: 10px; text-align: left; color: #17202c; flex: none; }
-        .site-brand-mark { display: grid; place-items: center; width: 42px; height: 42px; background: var(--kh-blue); color: white; font-size: 17px; font-weight: 700; }
-        .site-brand-name { display: block; font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
-        .site-brand-caption { display: block; margin-top: 4px; color: #647182; font-size: 10px; letter-spacing: .11em; }
-        .site-header .desktop-nav { display: flex !important; align-items: center; gap: clamp(12px, 1.6vw, 24px); font-size: 15px; font-weight: 600; white-space: nowrap; }
-        .site-header .nav-link { color: #293241; }
-        .site-header .nav-link.active { color: var(--kh-blue); }
-        .site-contact-button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 17px; color: #fff; background: var(--kh-blue); font-weight: 600; }
-        .site-menu { display: none; }
-        .site-header .mobile-nav { display: none !important; }
-        .site-menu summary { list-style: none; cursor: pointer; }
-        .site-menu summary::-webkit-details-marker { display: none; }
-        .site-menu-toggle { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid #cdd6e0; color: #263445; }
-        .site-menu-toggle svg { width: 22px; height: 22px; }
-        .site-menu-panel { position: absolute; right: 0; top: calc(100% - 1px); width: min(300px, calc(100vw - 36px)); padding: 8px 18px; border: 1px solid #d6dfe8; background: #fff; }
-        .site-menu-panel button { display: block; width: 100%; text-align: left; padding: 13px 2px; border-bottom: 1px solid #e4e8ed; font-weight: 600; }
-        .site-menu-panel button:last-child { border-bottom: 0; }
         main.site-main { padding-top: 0 !important; }
-        @media (max-width: 1199px) {
-            .site-header .desktop-nav { display: none !important; }
-            .site-menu { display: block; }
-            .site-header-row { min-height: 68px; }
-            .site-header-actions { display: flex; align-items: center; gap: 9px; }
-        }
-        @media (min-width: 1200px) { .site-header-actions { display: none; } }
-        @media (max-width: 640px) {
-            .site-header .site-width { width: calc(100% - 32px); }
-            .site-utility { display: none; }
-            .site-header-row { min-height: 62px; gap: 8px; }
-            .site-brand-mark { width: 36px; height: 36px; font-size: 15px; }
-            .site-brand-name { font-size: 16px; }
-            .site-brand-caption { display: none; }
-            .site-contact-button { padding: 0 10px; min-height: 38px; font-size: 13px; }
-            .site-menu-toggle { width: 38px; height: 38px; }
-        }
         .home-hero { padding-block: clamp(34px, 5vw, 72px); }
         .home-hero-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 60px); }
         .home-hero-media { position: relative; overflow: hidden; }
@@ -889,6 +835,8 @@
 <link rel="stylesheet" href="quick-quote.css">
     <script src="lead-source.js?v=terms1" defer></script>
 <link rel="stylesheet" href="laser-tech.css"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<link rel="stylesheet" href="site-header.css">
+<script src="site-header.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -903,47 +851,47 @@
             </div>
         </div>
         <div class="site-width site-header-row">
-            <button type="button" onclick="showSection('home')" class="site-brand" aria-label="홈으로 이동">
+            <a class="site-brand" href="index.html?section=home" aria-label="홈으로 이동">
                 <span class="site-brand-mark">KH</span>
                 <span>
                     <span class="site-brand-name">KOOKYHON LASER</span>
                     <span class="site-brand-caption">PROCESS PROVEN LASER TECHNOLOGY</span>
                 </span>
-            </button>
+            </a>
 
             <nav class="desktop-nav" aria-label="주 메뉴">
-                <button type="button" class="nav-link active" data-section="home" onclick="showSection('home')">홈</button>
-                <button type="button" class="nav-link" data-section="company" onclick="showSection('company')">회사소개</button>
-                <button type="button" class="nav-link" data-section="products" onclick="showSection('products')">제품소개</button>
-                <div class="lt-menu"><button type="button" class="nav-link" data-section="applications" onclick="showSection('applications')">레이저 응용</button><div><a href="3d-laser-marking.html">3D 곡면 레이저 마킹</a>
+                <a href="index.html?section=home" class="nav-link" data-section="home" aria-current="true">홈</a>
+                <a href="index.html?section=company" class="nav-link" data-section="company">회사소개</a>
+                <a href="index.html?section=products" class="nav-link" data-section="products">제품소개</a>
+                <div class="lt-menu"><a href="index.html?section=applications" class="nav-link" data-section="applications">레이저 응용</a><div><a href="3d-laser-marking.html">3D 곡면 레이저 마킹</a>
 <a href="case-vision-position-inspection.html">비전 위치 보정 및 검사</a>
 <a href="fly-laser-marking.html">플라잉 레이저 마킹</a>
 <a href="qr-datamatrix-laser-marking.html">QR·데이터매트릭스 마킹</a>
 <a href="case-automotive-dpm-grade-b.html">자동차 부품 DPM 마킹</a>
 <a href="sic-laser-marking.html">SiC 웨이퍼 마킹</a>
 <a href="laser-marking-automation.html">레이저 마킹 자동화</a></div></div>
-                <button type="button" class="nav-link" data-section="cases" onclick="showSection('cases')">적용사례</button>
-                <a href="laser-marking-service.html" class="nav-link" style="position:relative">레이저 임가공·각인</a>
-                <button type="button" class="site-contact-button" data-section="inquiry_board" onclick="showSection('inquiry_board')">상담문의</button>
+                <a href="index.html?section=cases" class="nav-link" data-section="cases">적용사례</a>
+                <a href="laser-marking-service.html" class="nav-link" data-section="marking_service">레이저 임가공·각인</a>
+                <a href="index.html?section=inquiry_board" class="site-contact-button" data-section="inquiry_board">상담문의</a>
             </nav>
             <div class="site-header-actions">
-                <button type="button" class="site-contact-button" onclick="showSection('inquiry_board')">상담문의</button>
+                <a href="index.html?section=inquiry_board" class="site-contact-button" data-section="inquiry_board">상담문의</a>
                 <details class="site-menu" id="siteMenu">
-                    <summary class="site-menu-toggle" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8"/></svg></summary>
+                    <summary class="site-menu-toggle" aria-label="전체 메뉴"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8"/></svg></summary>
                     <nav class="site-menu-panel" aria-label="작은 화면 메뉴">
-                        <button type="button" onclick="showSection('home')">홈</button>
-                        <button type="button" onclick="showSection('company')">회사소개</button>
-                        <button type="button" onclick="showSection('products')">제품소개</button>
-                        <details><summary>레이저 응용</summary><a href="index.html?section=applications">응용 분야 전체 보기</a><a href="3d-laser-marking.html">3D 곡면 레이저 마킹</a>
+                        <a href="index.html?section=home" data-section="home" aria-current="true">홈</a>
+                        <a href="index.html?section=company" data-section="company">회사소개</a>
+                        <a href="index.html?section=products" data-section="products">제품소개</a>
+                        <details><summary data-section="applications">레이저 응용</summary><a href="index.html?section=applications">응용 분야 전체 보기</a><a href="3d-laser-marking.html">3D 곡면 레이저 마킹</a>
 <a href="case-vision-position-inspection.html">비전 위치 보정 및 검사</a>
 <a href="fly-laser-marking.html">플라잉 레이저 마킹</a>
 <a href="qr-datamatrix-laser-marking.html">QR·데이터매트릭스 마킹</a>
 <a href="case-automotive-dpm-grade-b.html">자동차 부품 DPM 마킹</a>
 <a href="sic-laser-marking.html">SiC 웨이퍼 마킹</a>
 <a href="laser-marking-automation.html">레이저 마킹 자동화</a></details>
-                        <button type="button" onclick="showSection('cases')">적용사례</button>
-                        <a href="laser-marking-service.html" class="block py-3 font-semibold">레이저 임가공·각인</a>
-                        <a href="admin.html" class="block py-3 font-semibold">관리자</a>
+                        <a href="index.html?section=cases" data-section="cases">적용사례</a>
+                        <a href="laser-marking-service.html" data-section="marking_service">레이저 임가공·각인</a>
+                        <a href="admin.html">관리자</a>
                     </nav>
                 </details>
             </div>
@@ -3230,9 +3178,7 @@
                 target.classList.add('active');
             }
 
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.toggle('active', link.dataset.section === id);
-            });
+            window.updateSiteHeader?.(id);
 
             if (id === 'products') {
                 setTimeout(() => {
@@ -3304,17 +3250,6 @@
         }
         document.addEventListener('visibilitychange', syncProductVideo);
         reducedMotionQuery.addEventListener('change', syncProductVideo);
-
-        const siteMenu = document.getElementById('siteMenu');
-        document.addEventListener('click', event => {
-            if (siteMenu?.open && (!siteMenu.contains(event.target) || event.target.closest('button'))) siteMenu.open = false;
-        });
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && siteMenu?.open) {
-                siteMenu.open = false;
-                siteMenu.querySelector('summary')?.focus();
-            }
-        });
 
         const inquiryAttachment = document.getElementById('inquiryAttachment');
         const attachmentError = document.getElementById('attachmentError');
@@ -3803,9 +3738,7 @@
                     target.classList.add('active');
                 }
 
-                document.querySelectorAll('.nav-link').forEach(link => {
-                    link.classList.toggle('active', link.dataset.section === sectionId);
-                });
+                window.updateSiteHeader?.(sectionId);
                 if (typeof updateHeroPlayback === 'function') updateHeroPlayback();
                 if (sectionId === 'contact') checkAttachmentAvailability();
 

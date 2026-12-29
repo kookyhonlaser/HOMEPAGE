@@ -1,6 +1,6 @@
 .lt{--blue:#005bac;width:min(1160px,92%);margin:auto;color:#172435;font-family:Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;line-height:1.65}
-.lt a,.lt-menu a{color:var(--blue,#005bac);font-weight:600;text-decoration:none}
-.lt a:hover,.lt-menu a:hover{text-decoration:underline;text-underline-offset:4px}
+.lt a{color:var(--blue,#005bac);font-weight:600;text-decoration:none}
+.lt a:hover{text-decoration:underline;text-underline-offset:4px}
 .lt .lt-path{font-size:14px;color:#596a7d;padding:24px 0 36px}
 .lt .lt-hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding-bottom:58px}
 .lt-hero>div:first-child{padding-right:30px}
@@ -38,7 +38,6 @@
 .lt-directory{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ccd9e6;margin-bottom:42px}
 .lt-directory a{padding:18px 12px;border-bottom:1px solid #ccd9e6;display:flex;justify-content:space-between;gap:4px}
 .lt-directory a:after{content:'→'}
-.lt-menu{position:relative;z-index:10001}
 .lt .lt-movie>img{width:100%;max-height:325px;object-fit:contain}
 .lt-grid img[src*="plastic-cap"]{object-fit:contain}
 .lt-player{position:relative}
@@ -46,12 +45,6 @@
 .lt-player button:hover{background:#005bac;color:white}
 .lt-player button[hidden]{display:none}
 @media(max-width:480px){.lt-player button{width:46px;height:46px;font-size:19px}}
-.lt-menu>div{display:none;position:absolute;left:-20px;top:100%;background:white;border:1px solid #d6e0eb;padding:8px;min-width:240px}
-.lt-menu:hover>div,.lt-menu:has(:focus-visible)>div{display:grid}
-.lt-menu a{display:block;padding:11px 14px;font-size:15px}
-.site-menu-panel{max-height:calc(100dvh - 88px);overflow:auto}
-.site-menu-panel details summary{cursor:pointer;font-weight:600;padding:12px 0;border-bottom:1px solid #e4e8ed}
-.site-menu-panel details a{display:block;padding:9px;color:#005bac;font-size:15px}
 @media(max-width:1000px){.lt-directory{grid-template-columns:repeat(2,1fr)}.lt .lt-hero,.lt .lt-movie{grid-template-columns:1fr;gap:25px}.lt-hero>div:first-child{padding:0}.lt .lt-grid{gap:16px}.lt .lt-path{padding-bottom:22px}.lt .lt-hero{padding-bottom:34px}}
 @media(max-width:720px){.lt .lt-grid,.lt-notes>div{grid-template-columns:1fr}.lt .lt-grid{gap:32px}.lt .lt-strip{padding:22px}.lt .lt-btn{padding:10px 13px;font-size:15px}.lt p{font-size:16px}.lt-notes>div:first-child{display:none}.lt-notes>div{padding:12px 0}.lt-notes :is(dt,dd){padding:4px 0}.lt-notes dd:last-child:before{content:'준비 자료 · '}.lt .lt-row{padding-top:28px}.lt .lt-title{font-size:30px}.lt-directory{grid-template-columns:1fr}.lt-directory a{padding:12px 0}.lt-hero .lt-actions{margin-top:20px}}
 

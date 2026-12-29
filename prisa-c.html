@@ -29,27 +29,68 @@
     </style>
     <script src="lead-source.js" defer></script>
 <link rel="stylesheet" href="laser-tech.css"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
+<link rel="stylesheet" href="site-header.css">
+<script src="site-header.js" defer></script>
 </head>
 <body>
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
-        <a href="index.html?section=home" class="flex items-center gap-3">
-            <span class="w-11 h-11 rounded-md kh-bg text-white flex items-center justify-center font-black">KH</span>
-            <span><span class="block text-xl font-black tracking-[-0.04em]">KOOKYHON LASER</span><span class="block text-xs text-slate-500 tracking-[0.18em] uppercase">Process Proven Laser Technology</span></span>
-        </a>
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-bold">
-            <a href="index.html?section=company">회사소개</a>
-            <a href="index.html?section=products&category=fiber">제품소개</a>
-            <a href="index.html?section=applications">레이저 응용</a>
-            <a href="index.html?section=cases">적용사례</a>
-            <a href="laser-marking-service.html" >레이저 임가공·각인</a>
-            <a href="index.html?section=contact&inquiry=equipment" class="px-5 py-3 rounded-sm kh-btn-primary">장비 문의</a>
-        </nav>
-    </div>
-    <nav class="grid grid-cols-5 lg:hidden border-t border-slate-100 text-sm font-bold text-center bg-white">
-        <a class="py-3" href="index.html?section=products&category=fiber">제품</a><a class="py-3" href="index.html?section=applications">응용</a><a class="py-3" href="index.html?section=cases">사례</a><a class="py-3" href="laser-marking-service.html">임가공</a><a class="py-3" href="index.html?section=contact&inquiry=equipment">문의</a>
-    </nav>
-</header>
+<header class="site-header">
+        <div class="site-utility">
+            <div class="site-width">
+                <div>Industrial Laser Marking · Automation · Vision Solution</div>
+                <div class="site-utility-contact">
+                    <span>TEL 031-355-3164</span>
+                    <span>FAX 031-355-3129</span>
+                    <span>E-mail owen@kooky.co.kr</span>
+                </div>
+            </div>
+        </div>
+        <div class="site-width site-header-row">
+            <a class="site-brand" href="index.html?section=home" aria-label="홈으로 이동">
+                <span class="site-brand-mark">KH</span>
+                <span>
+                    <span class="site-brand-name">KOOKYHON LASER</span>
+                    <span class="site-brand-caption">PROCESS PROVEN LASER TECHNOLOGY</span>
+                </span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="주 메뉴">
+                <a href="index.html?section=home" class="nav-link" data-section="home">홈</a>
+                <a href="index.html?section=company" class="nav-link" data-section="company">회사소개</a>
+                <a href="index.html?section=products" class="nav-link" data-section="products" aria-current="true">제품소개</a>
+                <div class="lt-menu"><a href="index.html?section=applications" class="nav-link" data-section="applications">레이저 응용</a><div><a href="3d-laser-marking.html">3D 곡면 레이저 마킹</a>
+<a href="case-vision-position-inspection.html">비전 위치 보정 및 검사</a>
+<a href="fly-laser-marking.html">플라잉 레이저 마킹</a>
+<a href="qr-datamatrix-laser-marking.html">QR·데이터매트릭스 마킹</a>
+<a href="case-automotive-dpm-grade-b.html">자동차 부품 DPM 마킹</a>
+<a href="sic-laser-marking.html">SiC 웨이퍼 마킹</a>
+<a href="laser-marking-automation.html">레이저 마킹 자동화</a></div></div>
+                <a href="index.html?section=cases" class="nav-link" data-section="cases">적용사례</a>
+                <a href="laser-marking-service.html" class="nav-link" data-section="marking_service">레이저 임가공·각인</a>
+                <a href="index.html?section=inquiry_board" class="site-contact-button" data-section="inquiry_board">상담문의</a>
+            </nav>
+            <div class="site-header-actions">
+                <a href="index.html?section=inquiry_board" class="site-contact-button" data-section="inquiry_board">상담문의</a>
+                <details class="site-menu" id="siteMenu">
+                    <summary class="site-menu-toggle" aria-label="전체 메뉴"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8"/></svg></summary>
+                    <nav class="site-menu-panel" aria-label="작은 화면 메뉴">
+                        <a href="index.html?section=home" data-section="home">홈</a>
+                        <a href="index.html?section=company" data-section="company">회사소개</a>
+                        <a href="index.html?section=products" data-section="products" aria-current="true">제품소개</a>
+                        <details><summary data-section="applications">레이저 응용</summary><a href="index.html?section=applications">응용 분야 전체 보기</a><a href="3d-laser-marking.html">3D 곡면 레이저 마킹</a>
+<a href="case-vision-position-inspection.html">비전 위치 보정 및 검사</a>
+<a href="fly-laser-marking.html">플라잉 레이저 마킹</a>
+<a href="qr-datamatrix-laser-marking.html">QR·데이터매트릭스 마킹</a>
+<a href="case-automotive-dpm-grade-b.html">자동차 부품 DPM 마킹</a>
+<a href="sic-laser-marking.html">SiC 웨이퍼 마킹</a>
+<a href="laser-marking-automation.html">레이저 마킹 자동화</a></details>
+                        <a href="index.html?section=cases" data-section="cases">적용사례</a>
+                        <a href="laser-marking-service.html" data-section="marking_service">레이저 임가공·각인</a>
+                        <a href="admin.html">관리자</a>
+                    </nav>
+                </details>
+            </div>
+        </div>
+    </header>
 <main class="lt">
 <div class="lt-path"><a href="./">홈</a>　/　<a href="laser-marking-machine.html">레이저 마킹기</a>　/　PRISA-C</div>
 <section class="lt-hero"><div><div class="lt-label">쿠키혼레이저 · 장비 사양</div>
