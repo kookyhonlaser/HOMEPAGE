@@ -55,7 +55,7 @@ const Sales = (() => {
         if (error) {box.textContent = warning; return;}
         const channel = item.message?.split('\n')[0].match(/^\[공개항목\].*;source=([a-z_]+)$/)?.[1];
         box.innerHTML = `<h3 class="text-xl font-bold">영업 진행 관리</h3>
-            <p class="my-3 text-sm text-slate-600">관리자 전용 · 고객에게 표시되지 않습니다. 유입 경로 · ${source(channel)}</p>
+            <p class="my-3 text-sm text-slate-600">관리자 전용 · 고객에게 표시되지 않습니다. 유입 경로 · ${source(channel)} · 첫 방문 ${attribution(item.message).page} · 지정 키워드 ${attribution(item.message).term}</p>
             <form><fieldset>
             <div class="flex flex-wrap gap-4 items-end">
             <label>영업 단계<select name="stage" class="block border p-2 mt-1">${options}</select></label>
@@ -94,6 +94,71 @@ const Sales = (() => {
         };
     }
 
+    const pages = {
+        home:'홈·기존 메뉴',prisa:'PRISA','prisa-e':'PRISA-E','prisa-3d':'PRISA-3D','prisa-uv':'PRISA-UV',
+        'prisa-c':'PRISA-C','uv-stand':'UV 스탠드형',bpd:'BPD',
+        'laser-marking-machine':'산업용 마킹기','fiber-laser-marking-machine':'파이버','co2-laser-marking-machine':'CO₂',
+        'uv-laser-marking-machine':'UV','laser-marking-service':'임가공','3d-laser-marking':'곡면 마킹',
+        'qr-datamatrix-laser-marking':'QR·데이터매트릭스','laser-marking-automation':'자동화',
+        'sic-laser-marking':'SiC','fly-laser-marking':'플라잉','video-vision-inspection':'영상 · 비전 검사',
+        'video-fly-character':'영상 · 문자','video-fly-data-matrix':'영상 · 데이터매트릭스',
+        'case-automotive-dpm-grade-b':'자동차 DPM','case-vision-position-inspection':'비전 검사',
+        'case-glass-laser-marking':'유리 사례','case-plastic-cap-qr-laser-marking':'플라스틱 사례','why-kookyhon-laser':'회사 안내'
+    };
+    const keywords = new Map(Object.entries({
+        engraving:'레이저 각인 업체',service:'레이저 마킹 임가공',fiber:'파이버 레이저 마킹기',
+        uv:'UV 레이저 마킹기',co2:'CO2 레이저 마킹기',matrix:'데이터매트릭스 레이저 마킹',
+        dpm:'자동차 부품 DPM 마킹',vision:'비전 위치 보정 레이저 마킹',automation:'레이저 마킹 검사 자동화',
+        curved:'3D 곡면 레이저 마킹기',fly:'플라잉 레이저 마킹기',sic:'SiC 웨이퍼 레이저 마킹',
+        prisa:'PRISA',prisa_e:'PRISA-E',bpd:'BPD',prisa_3d:'PRISA-3D',prisa_uv:'PRISA-UV',prisa_c:'PRISA-C'
+    }));
+    function attribution(message) {
+        const m = message?.split('\n',1)[0].match(/^\[공개항목\].*;entry=([a-z0-9-]+);term=([a-z0-9_]+);source=([a-z_]+)$/);
+        return {page:Object.hasOwn(pages,m?.[1]) ? pages[m[1]] : '기록 없음',
+            term:keywords.get(m?.[2]) || '미지정', channel:source(m?.[3])};
+    }
+    async function breakdown(start,end,token,box,row,total) {
+        const byTerm = new Map(), byPage = new Map();
+        const until = new Date(Date.parse(end+'T00:00:00+09:00')+86400000).toISOString();
+        let count = 0, cursor = 0;
+        for (;;) {
+            const {data,error} = await supabaseClient.from('inquiries')
+                .select('id,message,inquiry_sales(stage,quoted)').gte('created_at',start+'T00:00:00+09:00')
+                .lt('created_at',until).gt('id',cursor).order('id').limit(200);
+            if (token!==request) return;
+            if (error) throw error;
+            for (const item of data) {
+                const deal = Array.isArray(item.inquiry_sales) ? item.inquiry_sales[0] : item.inquiry_sales;
+                if (deal?.stage==='excluded') continue;
+                count++;
+                const {term,page,channel}=attribution(item.message);
+                for (const [map,label] of [[byTerm,term==='미지정' ? term : channel+' · '+term],[byPage,page]]) {
+                    const stats=map.get(label) || {leads:0,quotes:0,purchases:0,quoted_wins:0};
+                    stats.leads++;
+                    if (deal?.quoted) stats.quotes++;
+                    if (deal?.stage==='won') {
+                        stats.purchases++;
+                        if (deal.quoted) stats.quoted_wins++;
+                    }
+                    map.set(label,stats);
+                }
+            }
+            if (data.length<200) break;
+            cursor=data[data.length-1].id;
+        }
+        if (token!==request) return;
+        if (count!==total.leads) throw new Error('Refresh required');
+        const table = (name,map)=>`<div class="overflow-x-auto"><table class="w-full text-right my-4" style="min-width:780px">
+            <thead><tr><th class="text-left">${name}</th><th>문의</th><th>견적 발송</th><th>구매</th><th>문의 → 견적</th><th>문의 → 구매</th><th>견적 → 구매</th></tr></thead>
+            <tbody>${[...map].sort((a,b)=>b[1].leads-a[1].leads).map(([k,v])=>row(k,v)).join('')}</tbody></table></div>`;
+        box.innerHTML=`<h3 class="text-xl font-bold mt-6">키워드·첫 방문 페이지별 전환</h3>
+            <p class="text-sm text-slate-600 mt-2">광고·링크에 지정한 키워드만 표시합니다. 자연검색어와 이전 문의는 미지정으로 집계합니다. 첫 방문 페이지는 현재 탭의 유입 기준입니다.</p>
+            ${count ? table('유입 경로 · 지정 키워드',byTerm)+table('첫 방문 페이지',byPage) : '<p>선택한 기간에 집계 대상 문의가 없습니다.</p>'}
+            <details><summary class="cursor-pointer">광고 링크에 사용할 키워드 코드</summary><p>예시　https://www.kooky.co.kr/laser-marking-service.html?utm_source=naver&amp;utm_medium=cpc&amp;utm_term=engraving</p>
+            <p class="text-sm">${[...keywords].map(([k,v])=>v+' ('+k+')').join(' · ')}</p></details>`;
+    }
+
+
     let request = 0;
     async function report(start,end) {
         const token = ++request;
@@ -116,6 +181,12 @@ const Sales = (() => {
             <thead><tr><th class="text-left">유입 경로</th><th>문의</th><th>견적 발송</th><th>구매</th><th>문의 → 견적</th><th>문의 → 구매</th><th>견적 → 구매</th></tr></thead>
             <tbody>${row('전체',total)}${data.sort((a,b)=>b.leads-a.leads).map(r=>row(source(r.channel),r)).join('')}</tbody></table></div>
             <p class="text-sm text-slate-500">견적 → 구매는 발송 이력이 있는 건만 계산합니다. 영업 단계가 미입력된 기존 문의도 문의 수에 포함됩니다.</p>`;
+        const more = document.createElement('div');
+        more.style.overflowWrap='anywhere';
+        box.append(more);
+        more.textContent='키워드별 통계 조회 중…';
+        try {await breakdown(start,end,token,more,row,total);}
+        catch {more.textContent='상세 전환 통계를 불러오지 못했습니다. 다시 조회해 주세요.';}
     }
     const filter = document.querySelector('#salesFilter select');
     if (filter) filter.insertAdjacentHTML('beforeend',options);

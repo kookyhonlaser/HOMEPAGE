@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.kooky.co.kr/</loc>
     <lastmod>2026-12-29</lastmod>
@@ -115,5 +115,41 @@
   <url>
     <loc>https://www.kooky.co.kr/prisa-c.html</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kooky.co.kr/video-vision-inspection.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.kooky.co.kr/vision-align-inspection-poster.jpg</video:thumbnail_loc>
+      <video:title>비전 위치 보정과 마킹 검사 영상</video:title>
+      <video:description>카메라로 부품의 기준 위치를 찾고 레이저로 표시한 뒤 검사 화면에서 결과를 확인하는 공정입니다.</video:description>
+      <video:content_loc>https://www.kooky.co.kr/vision-align-inspection-marking-unit.mp4</video:content_loc>
+      <video:duration>92</video:duration>
+      <video:publication_date>2026-11-03T16:57:15+09:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.kooky.co.kr/video-fly-character.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.kooky.co.kr/fly-marking-poster.jpg</video:thumbnail_loc>
+      <video:title>이송 중 문자 레이저 마킹 영상</video:title>
+      <video:description>제품이 이동하는 동안 레이저로 문자를 표시하는 플라잉 마킹 영상입니다. 이송 방향에 따른 글자 간격과 각인 위치를 확인하세요.</video:description>
+      <video:content_loc>https://www.kooky.co.kr/fly-marking-5-23.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-12-10T18:19:35+09:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.kooky.co.kr/video-fly-data-matrix.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.kooky.co.kr/fly-data-matrix-poster.jpg</video:thumbnail_loc>
+      <video:title>이송 중 데이터매트릭스 레이저 마킹 영상</video:title>
+      <video:description>이동하는 제품에 Data Matrix 코드를 새기는 부분을 3배로 확대한 영상입니다. 마킹 위치와 셀 배열이 만들어지는 과정을 살펴보세요.</video:description>
+      <video:content_loc>https://www.kooky.co.kr/fly-data-matrix-0-7-3x.mp4</video:content_loc>
+      <video:duration>7</video:duration>
+      <video:publication_date>2026-12-10T18:28:20+09:00</video:publication_date>
+    </video:video>
   </url>
 </urlset>

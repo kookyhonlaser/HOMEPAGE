@@ -1,4 +1,4 @@
-// Keep only a coarse channel for this tab. Never persist referrer URLs, queries or click IDs.
+// Keep only approved labels for this tab. Never persist referrer URLs, queries or click IDs.
 (() => {
     const params = new URLSearchParams(location.search);
     const campaign = (params.get('utm_source') || '').toLowerCase();
@@ -17,6 +17,41 @@
                 || (/(^|\.)daum\.net$/.test(host) ? 'daum' : 'external');
         }
     }
+    // Store only approved campaign labels and known public entry pages.
+    const landingPages = new Set(['home','prisa','prisa-e','prisa-3d','prisa-uv','prisa-c','uv-stand','bpd',
+        'laser-marking-machine','co2-laser-marking-machine','fiber-laser-marking-machine','uv-laser-marking-machine',
+        '3d-laser-marking','laser-marking-service','qr-datamatrix-laser-marking','laser-marking-automation',
+        'sic-laser-marking','fly-laser-marking','video-vision-inspection','video-fly-character','video-fly-data-matrix',
+        'case-automotive-dpm-grade-b','case-vision-position-inspection','case-glass-laser-marking',
+        'case-plastic-cap-qr-laser-marking','why-kookyhon-laser']);
+    const terms = new Map(Object.entries({
+        engraving:'레이저 각인 업체',service:'레이저 마킹 임가공',fiber:'파이버 레이저 마킹기',
+        uv:'UV 레이저 마킹기',co2:'CO2 레이저 마킹기',matrix:'데이터매트릭스 레이저 마킹',
+        dpm:'자동차 부품 DPM 마킹',vision:'비전 위치 보정 레이저 마킹',automation:'레이저 마킹 검사 자동화',
+        curved:'3D 곡면 레이저 마킹기',fly:'플라잉 레이저 마킹기',sic:'SiC 웨이퍼 레이저 마킹',
+        prisa:'PRISA',prisa_e:'PRISA-E',bpd:'BPD',prisa_3d:'PRISA-3D',prisa_uv:'PRISA-UV',prisa_c:'PRISA-C'
+    }));
+    const canonical = s => s.toLowerCase().replace(/\s/g,'');
+    const tag = canonical(params.get('utm_term') || params.get('n_keyword') || '');
+    const matched = [...terms].find(([code,label])=>tag===code || tag===canonical(label));
+    const path = location.pathname.split('/').pop().replace(/\.html$/,'');
+    const entry = !path || path==='index' ? 'home' : path;
+    const fresh = !!channel || !!tag;
+    let landing = landingPages.has(entry) ? entry : 'unknown';
+    let term = matched?.[0] || 'unknown';
+    try {
+        if (!fresh) {
+            const stored = sessionStorage.getItem('kh-entry');
+            if (landingPages.has(stored)) landing = stored;
+            const previous = sessionStorage.getItem('kh-term');
+            if (terms.has(previous)) term = previous;
+        }
+        sessionStorage.setItem('kh-entry',landing);
+        sessionStorage.setItem('kh-term',term);
+    } catch { /* Optional attribution only. */ }
+    window.khAttribution = ';entry='+landing+';term='+term;
+
+
     try {
         if (!channel) channel = sessionStorage.getItem('kh-channel') || 'direct';
         sessionStorage.setItem('kh-channel',channel);

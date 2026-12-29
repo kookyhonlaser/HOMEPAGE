@@ -887,7 +887,7 @@
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 
 <link rel="stylesheet" href="quick-quote.css">
-    <script src="lead-source.js" defer></script>
+    <script src="lead-source.js?v=terms1" defer></script>
 <link rel="stylesheet" href="laser-tech.css"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 96x96">
 </head>
 <body>
@@ -1044,16 +1044,19 @@
                             <h3>Vision Align &amp; Inspection Marking Unit</h3>
                             <p>비전 정렬·검사 마킹 유닛</p>
                             <a href="index.html?section=products&amp;category=custom&amp;model=vision_marking" class="home-text-link">제품 정보 →</a>
+                        <a class="home-text-link" style="display:block;margin-top:12px" href="video-vision-inspection.html">공정 영상 자세히 보기 →</a>
                         </article>
                         <article class="home-video-card">
                             <video controls playsinline preload="none" poster="fly-marking-poster.jpg" aria-label="Fly Character Laser Marking 동영상"><source src="fly-marking-5-23.mp4" type="video/mp4">브라우저가 동영상 재생을 지원하지 않습니다.</video>
                             <h3>Fly Character Laser Marking</h3>
                             <p>이송 중 문자 마킹</p><a href="fly-laser-marking.html#characters" class="home-text-link">이송 조건 보기 →</a>
+                        <a class="home-text-link" style="display:block;margin-top:12px" href="video-fly-character.html">공정 영상 자세히 보기 →</a>
                         </article>
                         <article class="home-video-card">
                             <video controls playsinline preload="none" poster="fly-data-matrix-poster.jpg" aria-label="Fly Data Matrix Laser Marking 동영상"><source src="fly-data-matrix-0-7-3x.mp4" type="video/mp4">브라우저가 동영상 재생을 지원하지 않습니다.</video>
                             <h3>Fly Data Matrix Laser Marking</h3>
                             <p>Data Matrix 코드 이송 중 레이저 마킹</p><a href="fly-laser-marking.html" class="home-text-link">플라잉 마킹 안내 →</a>
+                        <a class="home-text-link" style="display:block;margin-top:12px" href="video-fly-data-matrix.html">공정 영상 자세히 보기 →</a>
                         </article>
                     </div>
                 </div>
@@ -1345,11 +1348,11 @@
 
                                 <div class="flex flex-col gap-6">
                                     <div class="product-media-box">
-                                        <video src="prisa_rotation.mp4" autoplay muted loop playsinline controls class="w-full h-full object-cover"></video>
+                                        <video id="prisaRotation" src="prisa_rotation.mp4" preload="none" muted loop playsinline controls class="w-full h-full object-cover"></video>
                                     </div>
                                     <div class="kh-card p-5 rounded-sm">
                                         <div class="text-sm font-black text-[var(--kh-blue)] mb-3">Layout Drawing</div>
-                                        <img src="prisa_layout.png" alt="PRISA Fiber Laser layout drawing" class="w-full rounded-sm border border-slate-200">
+                                        <img loading="lazy" decoding="async" src="prisa_layout.png" alt="PRISA Fiber Laser layout drawing" class="w-full rounded-sm border border-slate-200">
                                         <p class="mini-note mt-3">Laser Head와 Table Dimension 도면을 기준으로 설치 공간과 장비 레이아웃을 검토할 수 있습니다.</p>
                                     </div>
                                 </div>
@@ -1455,11 +1458,11 @@
 
                                 <div class="flex flex-col gap-6">
                                     <div class="product-media-box">
-                                        <img src="prisa_e_main_visual.png" alt="PRISA-E Fiber Laser" class="w-full h-full object-cover">
+                                        <img loading="lazy" decoding="async" src="prisa_e_main_visual.png" alt="PRISA-E Fiber Laser" class="w-full h-full object-cover">
                                     </div>
                                     <div class="kh-card p-5 rounded-sm">
                                         <div class="text-sm font-black text-[var(--kh-blue)] mb-3">Layout / Product View</div>
-                                        <img src="prisa_e_1.png" alt="PRISA-E Layout / Product View" class="w-full rounded-sm border border-slate-200 bg-white">
+                                        <img loading="lazy" decoding="async" src="prisa_e_1.png" alt="PRISA-E Layout / Product View" class="w-full rounded-sm border border-slate-200 bg-white">
                                         <p class="mini-note mt-3">PRISA-E의 외형과 주요 치수, 장비 구성을 확인하실 수 있습니다.</p>
                                     </div>
                                 </div>
@@ -1561,11 +1564,11 @@
 
                                 <div class="flex flex-col gap-6">
                                     <div class="product-media-box">
-                                        <img src="bpd_main_visual.png" alt="BPD Fiber Laser" class="w-full h-full object-cover">
+                                        <img loading="lazy" decoding="async" src="bpd_main_visual.png" alt="BPD Fiber Laser" class="w-full h-full object-cover">
                                     </div>
                                     <div class="kh-card p-5 rounded-sm">
                                         <div class="text-sm font-black text-[var(--kh-blue)] mb-3">Layout / Product View</div>
-                                        <img src="bpd_layout.png" alt="BPD Layout Drawing" class="w-full rounded-sm border border-slate-200 bg-white">
+                                        <img loading="lazy" decoding="async" src="bpd_layout.png" alt="BPD Layout Drawing" class="w-full rounded-sm border border-slate-200 bg-white">
                                         <p class="mini-note mt-3">BPD의 레이저 헤드, 듀얼 헤드 구조, 테이블 구성을 확인하실 수 있습니다.</p>
                                     </div>
                                 </div>
@@ -1681,11 +1684,11 @@
                             <div class="mt-16 grid lg:grid-cols-2 gap-8">
                                 <div class="kh-card p-5 rounded-sm">
                                     <div class="text-sm font-black text-[var(--kh-blue)] mb-3">자료 미리보기</div>
-                                    <img src="bpd_2.png" alt="BPD preview" class="w-full rounded-sm border border-slate-200">
+                                    <img loading="lazy" decoding="async" src="bpd_2.png" alt="BPD preview" class="w-full rounded-sm border border-slate-200">
                                 </div>
                                 <div class="kh-card p-5 rounded-sm">
                                     <div class="text-sm font-black text-[var(--kh-blue)] mb-3">추가 자료</div>
-                                    <img src="bpd_4.png" alt="BPD detail" class="w-full rounded-sm border border-slate-200">
+                                    <img loading="lazy" decoding="async" src="bpd_4.png" alt="BPD detail" class="w-full rounded-sm border border-slate-200">
                                 </div>
                             </div>
                         </div>
@@ -1743,11 +1746,11 @@
                                 </div>
                                 <div class="flex flex-col gap-6">
                                     <div class="product-media-box">
-                                        <img src="prisa_uv_main_visual.png" alt="PRISA-UV Laser" class="w-full h-full object-cover">
+                                        <img loading="lazy" decoding="async" src="prisa_uv_main_visual.png" alt="PRISA-UV Laser" class="w-full h-full object-cover">
                                     </div>
                                     <div class="kh-card p-5 rounded-sm">
                                         <div class="text-sm font-black text-[var(--kh-blue)] mb-3">Layout / Product View</div>
-                                        <img src="prisa_uv_1.png" alt="PRISA-UV Laser" class="w-full rounded-sm border border-slate-200 bg-white">
+                                        <img loading="lazy" decoding="async" src="prisa_uv_1.png" alt="PRISA-UV Laser" class="w-full rounded-sm border border-slate-200 bg-white">
                                         <p class="mini-note mt-3">PRISA-UV의 외형 이미지와 주요 장비 구성을 살펴보실 수 있습니다.</p>
                                     </div>
                                 </div>
@@ -1853,11 +1856,11 @@
 
                             <div class="flex flex-col gap-6">
                                 <div class="product-media-box">
-                                    <img src="value_uv_complete.png" alt="실속형 UV Laser 마킹 스탠드와 제어함 구성 이미지" class="w-full h-full object-contain bg-white">
+                                    <img loading="lazy" decoding="async" src="value_uv_complete.png" alt="실속형 UV Laser 마킹 스탠드와 제어함 구성 이미지" class="w-full h-full object-contain bg-white">
                                 </div>
                                 <div class="kh-card p-5 rounded-sm">
                                     <div class="text-sm font-black text-[var(--kh-blue)] mb-3">Layout / Product View</div>
-                                    <img src="value_uv_layout_dimensions.png" alt="실속형 UV Laser 마킹 스탠드와 제어함 외형 치수" class="w-full rounded-sm border border-slate-200 bg-white">
+                                    <img loading="lazy" decoding="async" src="value_uv_layout_dimensions.png" alt="실속형 UV Laser 마킹 스탠드와 제어함 외형 치수" class="w-full rounded-sm border border-slate-200 bg-white">
                                     <p class="mini-note mt-3">마킹 스탠드와 제어함의 외형 치수입니다. 실제 설치 시에는 케이블 연결과 작업 공간을 위한 여유 거리를 함께 고려해 주세요.</p>
                                 </div>
                             </div>
@@ -1962,11 +1965,11 @@
 
                             <div class="flex flex-col gap-6">
                                 <div class="product-media-box">
-                                    <img src="prisa_c_main_visual.png" alt="PRISA-C CO2 Laser" class="w-full h-full object-cover">
+                                    <img loading="lazy" decoding="async" src="prisa_c_main_visual.png" alt="PRISA-C CO2 Laser" class="w-full h-full object-cover">
                                 </div>
                                 <div class="kh-card p-5 rounded-sm">
                                     <div class="text-sm font-black text-[var(--kh-blue)] mb-3">Layout / Product View</div>
-                                    <img src="prisa_c_1.png" alt="PRISA-C CO2 Laser" class="w-full rounded-sm border border-slate-200 bg-white">
+                                    <img loading="lazy" decoding="async" src="prisa_c_1.png" alt="PRISA-C CO2 Laser" class="w-full rounded-sm border border-slate-200 bg-white">
                                     <p class="mini-note mt-3">PRISA-C의 외형 이미지와 주요 장비 구성을 살펴보실 수 있습니다.</p>
                                 </div>
                             </div>
@@ -2061,11 +2064,11 @@
 
                             <div class="flex flex-col gap-6">
                                 <div class="product-media-box bg-white">
-                                    <img src="prisa_3d_main.png" alt="PRISA-3D 레이저 마킹 시스템 전체 구성" class="w-full h-full object-contain">
+                                    <img loading="lazy" decoding="async" src="prisa_3d_main.png" alt="PRISA-3D 레이저 마킹 시스템 전체 구성" class="w-full h-full object-contain">
                                 </div>
                                 <div class="kh-card p-5 rounded-sm">
                                     <div class="text-sm font-black text-[var(--kh-blue)] mb-3">Layout / Product View</div>
-                                    <img src="prisa_3d_layout.jpg" alt="PRISA-3D 장비 외형도 W1200 D690 H835mm" class="w-full rounded-sm border border-slate-200 bg-white">
+                                    <img loading="lazy" decoding="async" src="prisa_3d_layout.jpg" alt="PRISA-3D 장비 외형도 W1200 D690 H835mm" class="w-full rounded-sm border border-slate-200 bg-white">
                                     <p class="mini-note mt-3">장비 외형 치수: W1200 × D690 × H835mm (카탈로그 기준)</p>
                                 </div>
                             </div>
@@ -2106,13 +2109,13 @@
                             <div class="kh-card p-6 rounded-sm">
                                 <div class="section-kicker mb-4">3D Marking Head</div>
                                 <h3 class="text-3xl font-black product-section-title">곡면 마킹 핵심 구성</h3>
-                                <img src="prisa_3d_head.png" alt="PRISA-3D Dynamic Focusing 레이저 헤드와 작업부" class="mt-6 w-full rounded-sm border border-slate-200 bg-white">
+                                <img loading="lazy" decoding="async" src="prisa_3d_head.png" alt="PRISA-3D Dynamic Focusing 레이저 헤드와 작업부" class="mt-6 w-full rounded-sm border border-slate-200 bg-white">
                                 <p class="mt-4 text-slate-600 leading-7">3D Scanner Dynamic Focusing으로 제품의 단차와 형상에 맞춰 초점을 보정합니다.</p>
                             </div>
                             <div class="kh-card p-6 rounded-sm">
                                 <div class="section-kicker mb-4">Head Layout</div>
                                 <h3 class="text-3xl font-black product-section-title">레이저 헤드 외형 치수</h3>
-                                <img src="prisa_3d_head_layout.png" alt="PRISA-3D 레이저 헤드 외형도 L690 W125 H138mm" class="mt-6 w-full rounded-sm border border-slate-200 bg-white">
+                                <img loading="lazy" decoding="async" src="prisa_3d_head_layout.png" alt="PRISA-3D 레이저 헤드 외형도 L690 W125 H138mm" class="mt-6 w-full rounded-sm border border-slate-200 bg-white">
                                 <p class="mt-4 text-slate-600 leading-7">레이저 헤드 치수: L690 × W125 × H138mm (카탈로그 기준)</p>
                             </div>
                         </div>
@@ -2150,7 +2153,7 @@
                         <div id="custom_model_vision" class="custom-model-panel active">
                             <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-stretch">
                                 <div class="product-media-box min-h-[420px]">
-                                    <img src="customized_vision_inspection.png" alt="K-VISION CHECK CELL" class="w-full h-full object-cover">
+                                    <img loading="lazy" decoding="async" src="customized_vision_inspection.png" alt="K-VISION CHECK CELL" class="w-full h-full object-cover">
                                 </div>
 
                                 <div class="kh-card p-8 md:p-10 rounded-sm">
@@ -2246,7 +2249,7 @@
                         <div id="custom_model_dual_laser" class="custom-model-panel">
                             <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-stretch">
                                 <div class="product-media-box min-h-[420px]">
-                                    <img src="customized_dual_laser_system.png" alt="K-DUAL LASER WORKSTATION" class="w-full h-full object-cover">
+                                    <img loading="lazy" decoding="async" src="customized_dual_laser_system.png" alt="K-DUAL LASER WORKSTATION" class="w-full h-full object-cover">
                                 </div>
 
                                 <div class="kh-card p-8 md:p-10 rounded-sm">
@@ -2348,7 +2351,7 @@
                         <div id="custom_model_laser_3d" class="custom-model-panel">
                             <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-stretch">
                                 <div class="product-media-box min-h-[420px]">
-                                    <img src="customized_3d_laser_marking_system.png" alt="K-3D LASER MARKING SYSTEM" class="w-full h-full object-cover">
+                                    <img loading="lazy" decoding="async" src="customized_3d_laser_marking_system.png" alt="K-3D LASER MARKING SYSTEM" class="w-full h-full object-cover">
                                 </div>
 
                                 <div class="kh-card p-8 md:p-10 rounded-sm">
@@ -2444,7 +2447,7 @@
                         <div id="custom_model_vision_marking" class="custom-model-panel">
                             <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 items-stretch">
                                 <div class="product-media-box min-h-[420px]">
-                                    <img src="customized_vision_marking_inspection_system.png" alt="K-VISION MARKING INSPECTION SYSTEM" class="w-full h-full object-cover">
+                                    <img loading="lazy" decoding="async" src="customized_vision_marking_inspection_system.png" alt="K-VISION MARKING INSPECTION SYSTEM" class="w-full h-full object-cover">
                                 </div>
 
                                 <div class="kh-card p-8 md:p-10 rounded-sm">
@@ -2710,7 +2713,7 @@
                 <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-6">
                     <article class="app-card relative kh-card rounded-sm overflow-hidden">
                         <figure class="application-photo">
-                            <img src="applications_metal_marking.png" alt="금속 부품 이력 추적 레이저 마킹">
+                            <img loading="lazy" decoding="async" src="applications_metal_marking.png" alt="금속 부품 이력 추적 레이저 마킹">
                         </figure>
                         <div class="app-card-body">
                             <div class="text-sm font-black text-[var(--kh-blue)] mb-4">Metal Marking</div>
@@ -2720,7 +2723,7 @@
                     </article>
                     <article class="app-card relative kh-card rounded-sm overflow-hidden">
                         <figure class="application-photo">
-                            <img src="applications_precision_marking.png" alt="플라스틱 및 필름 정밀 레이저 마킹">
+                            <img loading="lazy" decoding="async" src="applications_precision_marking.png" alt="플라스틱 및 필름 정밀 레이저 마킹">
                         </figure>
                         <div class="app-card-body">
                             <div class="text-sm font-black text-[var(--kh-blue)] mb-4">Precision Marking</div>
@@ -2730,7 +2733,7 @@
                     </article>
                     <article class="app-card relative kh-card rounded-sm overflow-hidden">
                         <figure class="application-photo">
-                            <img src="applications_serial_code.png" alt="QR 바코드 시리얼 레이저 마킹">
+                            <img loading="lazy" decoding="async" src="applications_serial_code.png" alt="QR 바코드 시리얼 레이저 마킹">
                         </figure>
                         <div class="app-card-body">
                             <div class="text-sm font-black text-[var(--kh-blue)] mb-4">Serial & Code</div>
@@ -2740,7 +2743,7 @@
                     </article>
                     <article class="app-card relative kh-card rounded-sm overflow-hidden">
                         <figure class="application-photo">
-                            <img src="applications_automation.png" alt="비전 보정 및 검사 자동화 시스템">
+                            <img loading="lazy" decoding="async" src="applications_automation.png" alt="비전 보정 및 검사 자동화 시스템">
                         </figure>
                         <div class="app-card-body">
                             <div class="text-sm font-black text-[var(--kh-blue)] mb-4">Automation</div>
@@ -2775,7 +2778,7 @@
             </section>
         </section>
 
-        <section id="marking_service" class="page-section"><div class="lt"><div class="lt-path"><a href="index.html?section=home">홈</a>　/　레이저 임가공·각인</div><div class="lt-hero"><div><div class="lt-label">산업용 레이저 마킹 임가공</div><h2 class="lt-title">레이저 각인 업체를<br>찾고 계신가요?</h2><p>금속·플라스틱·유리에 로고, 일련번호, 2D 코드를 각인합니다.<br>실제 소재로 샘플을 확인한 뒤 수량과 납기를 협의합니다.</p><div class="lt-actions"><a href="index.html?section=contact&amp;inquiry=processing" class="lt-btn primary">사진·도면으로 견적 문의　→</a><a href="laser-marking-service.html#materials" class="lt-btn">소재별 사례 보기 ↓</a></div></div><div><img src="applications_metal_marking.png" alt="금속 원통 부품에 일련번호와 코드를 각인하는 공정 예시" class=""></div></div></div>
+        <section id="marking_service" class="page-section"><div class="lt"><div class="lt-path"><a href="index.html?section=home">홈</a>　/　레이저 임가공·각인</div><div class="lt-hero"><div><div class="lt-label">산업용 레이저 마킹 임가공</div><h2 class="lt-title">레이저 각인 업체를<br>찾고 계신가요?</h2><p>금속·플라스틱·유리에 로고, 일련번호, 2D 코드를 각인합니다.<br>실제 소재로 샘플을 확인한 뒤 수량과 납기를 협의합니다.</p><div class="lt-actions"><a href="index.html?section=contact&amp;inquiry=processing" class="lt-btn primary">사진·도면으로 견적 문의　→</a><a href="laser-marking-service.html#materials" class="lt-btn">소재별 사례 보기 ↓</a></div></div><div><img loading="lazy" decoding="async" src="applications_metal_marking.png" alt="금속 원통 부품에 일련번호와 코드를 각인하는 공정 예시" class=""></div></div></div>
 
             <section class="py-20 bg-white">
                 <div class="max-w-7xl mx-auto px-6">
@@ -2875,7 +2878,7 @@
 
                     <div id="caseCardGrid" class="mt-8 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
                         <article class="case-card kh-card rounded-sm overflow-hidden" data-case-categories="metal code">
-                            <img src="dpm_case_grade_b_result.png" alt="자동차 부품 Data Matrix DPM 코드 Grade B 검사 결과" class="w-full aspect-[16/10] object-cover border-b border-slate-200">
+                            <img loading="lazy" decoding="async" src="dpm_case_grade_b_result.png" alt="자동차 부품 Data Matrix DPM 코드 Grade B 검사 결과" class="w-full aspect-[16/10] object-cover border-b border-slate-200">
                             <div class="p-7">
                                 <div class="flex flex-wrap items-center gap-2 text-xs font-black">
                                     <span class="px-3 py-1 bg-blue-50 text-[var(--kh-blue)] rounded-full">금속 마킹</span>
@@ -2888,7 +2891,7 @@
                         </article>
 
                         <article class="case-card kh-card rounded-sm overflow-hidden" data-case-categories="vision automation code">
-                            <img src="vision_case_inspection_result.png" alt="비전 위치 보정과 레이저 마킹 후 검사 결과" class="w-full aspect-[16/10] object-cover border-b border-slate-200">
+                            <img loading="lazy" decoding="async" src="vision_case_inspection_result.png" alt="비전 위치 보정과 레이저 마킹 후 검사 결과" class="w-full aspect-[16/10] object-cover border-b border-slate-200">
                             <div class="p-7">
                                 <div class="flex flex-wrap items-center gap-2 text-xs font-black">
                                     <span class="px-3 py-1 bg-blue-50 text-[var(--kh-blue)] rounded-full">비전 검사</span>
@@ -2901,7 +2904,7 @@
                         </article>
 
                         <article class="case-card kh-card rounded-sm overflow-hidden" data-case-categories="plastic">
-                            <img src="case-glass-laser-side-marking.png" alt="투명 유리 용기 측면의 한글 웹주소 날짜 레이저 마킹" class="w-full aspect-[16/10] object-cover border-b border-slate-200">
+                            <img loading="lazy" decoding="async" src="case-glass-laser-side-marking.png" alt="투명 유리 용기 측면의 한글 웹주소 날짜 레이저 마킹" class="w-full aspect-[16/10] object-cover border-b border-slate-200">
                             <div class="p-7">
                                 <div class="flex flex-wrap items-center gap-2 text-xs font-black">
                                     <span class="px-3 py-1 bg-blue-50 text-[var(--kh-blue)] rounded-full">유리 마킹</span>
@@ -2914,7 +2917,7 @@
                         </article>
 
                         <article class="case-card kh-card rounded-sm overflow-hidden" data-case-categories="plastic code">
-                            <img src="case-plastic-cap-qr-laser-marking.png" alt="연두색 플라스틱 용기 뚜껑 중앙의 QR코드 레이저 마킹" class="w-full aspect-[16/10] object-cover border-b border-slate-200">
+                            <img loading="lazy" decoding="async" src="case-plastic-cap-qr-laser-marking.png" alt="연두색 플라스틱 용기 뚜껑 중앙의 QR코드 레이저 마킹" class="w-full aspect-[16/10] object-cover border-b border-slate-200">
                             <div class="p-7">
                                 <div class="flex flex-wrap items-center gap-2 text-xs font-black">
                                     <span class="px-3 py-1 bg-blue-50 text-[var(--kh-blue)] rounded-full">플라스틱 마킹</span>
@@ -3261,23 +3264,27 @@
             heroVideoControl.setAttribute('aria-label', paused ? '소개 영상 재생' : '소개 영상 일시 정지');
         }
 
+        function syncProductVideo() {
+            const video = document.getElementById('prisaRotation');
+            if (!video) return;
+            if (video.getClientRects().length && !document.hidden && !reducedMotionQuery.matches) {
+                video.play().catch(() => {});
+            } else video.pause();
+        }
         function updateHeroPlayback() {
             if (!heroVideo) return;
             const homeVisible = document.getElementById('home')?.classList.contains('active');
             if (!homeVisible || document.hidden || heroPausedByUser) {
                 heroVideo.pause();
             } else {
+                const src = heroMobileQuery.matches ? heroVideo.dataset.mobileSrc : heroVideo.dataset.desktopSrc;
+                if (heroVideo.getAttribute('src') !== src) heroVideo.src = src;
                 heroVideo.play().catch(updateHeroControl);
             }
             updateHeroControl();
         }
 
-        function updateHeroVideoSource() {
-            if (!heroVideo) return;
-            const source = heroMobileQuery.matches ? heroVideo.dataset.mobileSrc : heroVideo.dataset.desktopSrc;
-            if (heroVideo.getAttribute('src') !== source) heroVideo.src = source;
-            updateHeroPlayback();
-        }
+
 
         heroVideo?.addEventListener('play', updateHeroControl);
         heroVideo?.addEventListener('pause', updateHeroControl);
@@ -3285,13 +3292,18 @@
             heroPausedByUser = !heroVideo.paused;
             updateHeroPlayback();
         });
-        heroMobileQuery.addEventListener('change', updateHeroVideoSource);
+        heroMobileQuery.addEventListener('change', updateHeroPlayback);
         reducedMotionQuery.addEventListener('change', event => {
             heroPausedByUser = event.matches;
             updateHeroPlayback();
         });
         document.addEventListener('visibilitychange', updateHeroPlayback);
-        updateHeroVideoSource();
+        const productObserver = new MutationObserver(syncProductVideo);
+        for (const el of document.querySelectorAll('#products,#product_panel_fiber,#fiber_model_prisa')) {
+            productObserver.observe(el, {attributes:true, attributeFilter:['class']});
+        }
+        document.addEventListener('visibilitychange', syncProductVideo);
+        reducedMotionQuery.addEventListener('change', syncProductVideo);
 
         const siteMenu = document.getElementById('siteMenu');
         document.addEventListener('click', event => {
@@ -3444,7 +3456,7 @@
                 processing: '레이저 마킹 임가공 문의',
                 other: '기타 기술 문의'
             };
-            const visibilityMetadata = `[공개항목] 상담유형=${fieldVisibility.inquiryType};닉네임=${fieldVisibility.nickname};업체명=${fieldVisibility.company};성함=${fieldVisibility.name};source=${window.khChannel || 'unknown'}`;
+            const visibilityMetadata = `[공개항목] 상담유형=${fieldVisibility.inquiryType};닉네임=${fieldVisibility.nickname};업체명=${fieldVisibility.company};성함=${fieldVisibility.name}${window.khAttribution || ''};source=${window.khChannel || 'unknown'}`;
             const messageWithType = `${visibilityMetadata}\n[상담 유형] ${inquiryTypeNames[inquiryType] || '기타 기술 문의'}\n[개인정보 수집·이용 동의] 동의\n\n${message}`;
 
             const { data, error } = await supabaseClient.rpc('submit_inquiry', {
@@ -3958,7 +3970,7 @@
         <button type="button" class="q-finish q-action">닫기</button>
     </div>
 </dialog>
-<script src="quick-quote.js?v=models1"></script>
+<script src="quick-quote.js?v=terms1"></script>
 <script src="visit-tracker.js" defer></script>
 </body>
 </html>
