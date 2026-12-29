@@ -14,6 +14,7 @@
       <button type="button" data-days="30" class="px-4 py-2 kh-btn-line rounded">최근 30일</button>
     </form>
     <p id="stats-status" role="status" aria-live="polite"></p>
+    <div id="aiEntries" class="my-5"></div>
     <div id="salesReport" class="mb-6 border-y py-5"></div>
     <div id="stats-results"></div>
     <p class="mt-5 text-sm text-slate-500">방문자 수는 하루 동안 같은 브라우저의 중복을 제외한 추정치입니다. 기기 변경·저장소 차단에 따라 달라질 수 있습니다. 조회수는 페이지 열기·메뉴 이동·새로고침을 포함합니다. 관리자 로그인 상태의 브라우저와 식별 가능한 검색로봇·자동화 브라우저는 집계에서 제외합니다. 일부 자동 방문은 식별되지 않을 수 있으며, 기록 시작 전 날짜는 집계 대상이 아닙니다.</p>`;
@@ -40,13 +41,30 @@
     end.value = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     const date = new Date(end.value+'T00:00:00Z'); date.setUTCDate(date.getUTCDate()-days+1); start.value=date.toISOString().slice(0,10);
   }
+  const entries = section.querySelector('#aiEntries');
+  async function loadAI(request) {
+    const labels = {chatgpt:'ChatGPT',perplexity:'Perplexity',copilot:'Copilot',gemini:'Gemini',claude:'Claude'};
+    try {
+      const {data,error} = await supabaseClient.rpc('ai_entry_stats',{p_start:start.value,p_end:end.value});
+      if (request!==version || !authorized) return;
+      if (error) throw error;
+      const counts = new Map(data.map(r=>[r.channel, Number(r.visitors)]));
+      entries.innerHTML = '<h3 class="font-bold mb-2">AI 서비스별 일별 유입 방문자 수 합계</h3><p>'+
+        Object.entries(labels).map(([key,label])=>label+' '+(counts.get(key)||0)+'명').join(' · ')+
+        '</p><p class="text-sm text-slate-500">문의 없이 방문한 경우도 포함합니다. 같은 날 같은 브라우저는 서비스별 한 번만 집계합니다. 출처가 없는 방문은 제외하며 전체 방문 수에 더하지 않습니다.</p>';
+    } catch {
+      if (request===version && authorized) entries.textContent='AI 방문 통계를 불러오지 못했습니다.';
+    }
+  }
   async function load() {
     const request = ++version;
+    entries.replaceChildren();
     section.querySelector('#salesReport').replaceChildren();
     results.replaceChildren();
     if (!authorized) return;
     const span = (new Date(end.value)-new Date(start.value))/86400000;
     if (!Number.isFinite(span) || span<0 || span>365) {status.textContent='시작일과 종료일을 확인하세요. 최대 366일까지 조회할 수 있습니다.';return;}
+    void loadAI(request);
     Sales.report(start.value,end.value);
     status.textContent='방문 통계를 불러오는 중입니다…';
     try {
@@ -65,7 +83,7 @@
   }
   function sessionChanged(session) {
     authorized=!!session&&session.user.id===adminId; section.hidden=!authorized;
-    ++version; results.replaceChildren(); status.textContent='';
+    ++version; entries.replaceChildren(); results.replaceChildren(); status.textContent='';
     if(authorized) void load();
   }
   section.querySelector('form').addEventListener('submit',event=>{event.preventDefault();void load();});

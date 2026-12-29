@@ -48,6 +48,7 @@
     }
     return file;
   }
+  let sentEntry = false;
   function record() {
     if (document.visibilityState !== 'visible') return;
     if (isAutomatedVisitor() || isAdminViewer()) return;
@@ -55,8 +56,17 @@
       const current = page();
       if (!current || current === lastPage) return;
       lastPage = current;
+      const id = visitor();
+      if (!sentEntry && window.khAIEntry) {
+        sentEntry = true;
+        fetch(endpoint.replace('record_page_view','record_ai_entry'), {
+          method:'POST',headers:{apikey:apiKey,'Content-Type':'application/json'},
+          body:JSON.stringify({p_visitor_id:id,p_channel:window.khAIEntry}),
+          keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'
+        }).catch(()=>{});
+      }
       fetch(endpoint, {method:'POST',headers:{apikey:apiKey,'Content-Type':'application/json'},
-        body:JSON.stringify({p_event_id:crypto.randomUUID(),p_visitor_id:visitor(),p_page:current}),
+        body:JSON.stringify({p_event_id:crypto.randomUUID(),p_visitor_id:id,p_page:current}),
         keepalive:true,credentials:'omit'}).catch(() => {});
     } catch (_) { /* Statistics must never interrupt browsing. */ }
   }

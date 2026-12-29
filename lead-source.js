@@ -25,6 +25,7 @@
                 || (/(^|\.)daum\.net$/.test(host) ? 'daum' : 'external');
         }
     }
+    window.khAIEntry = aiChannels.includes(channel) ? channel : null;
     // Store only approved campaign labels and known public entry pages.
     const landingPages = new Set(['home','infinitemarker4','prisa','prisa-e','prisa-3d','prisa-uv','prisa-c','uv-stand','bpd',
         'laser-marking-machine','co2-laser-marking-machine','fiber-laser-marking-machine','uv-laser-marking-machine',
