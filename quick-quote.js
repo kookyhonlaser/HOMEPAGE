@@ -33,7 +33,7 @@
     });
     const requested = new URLSearchParams(location.search).get('quote');
     const routes = new Map([
-        ['uv','PRISA-UV'], ['fiber','파이버 레이저 마킹기'], ['co2','PRISA-C'],
+        ['prisa3d','PRISA-3D'], ['uv','PRISA-UV'], ['fiber','파이버 레이저 마킹기'], ['co2','PRISA-C'],
         ['laser','레이저 마킹기'], ['automation','레이저 마킹 자동화'],
         ['code','QR · Data Matrix 마킹'], ['sic','SiC 마킹']
     ]);

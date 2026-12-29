@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.kooky.co.kr/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
     <loc>https://www.kooky.co.kr/laser-marking-service.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -38,19 +38,19 @@
   </url>
   <url>
     <loc>https://www.kooky.co.kr/laser-marking-automation.html</loc>
-    <lastmod>2026-07-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.kooky.co.kr/qr-datamatrix-laser-marking.html</loc>
-    <lastmod>2026-07-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://www.kooky.co.kr/sic-laser-marking.html</loc>
-    <lastmod>2026-07-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -71,5 +71,21 @@
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://www.kooky.co.kr/3d-laser-marking.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kooky.co.kr/case-vision-position-inspection.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kooky.co.kr/fly-laser-marking.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kooky.co.kr/case-automotive-dpm-grade-b.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>

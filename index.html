@@ -888,7 +888,7 @@
 
 <link rel="stylesheet" href="quick-quote.css">
     <script src="lead-source.js" defer></script>
-</head>
+<link rel="stylesheet" href="laser-tech.css"></head>
 <body>
     <header class="site-header">
         <div class="site-utility">
@@ -914,9 +914,15 @@
                 <button type="button" class="nav-link active" data-section="home" onclick="showSection('home')">홈</button>
                 <button type="button" class="nav-link" data-section="company" onclick="showSection('company')">회사소개</button>
                 <button type="button" class="nav-link" data-section="products" onclick="showSection('products')">제품소개</button>
-                <button type="button" class="nav-link" data-section="applications" onclick="showSection('applications')">레이저 응용</button>
+                <div class="lt-menu"><button type="button" class="nav-link" data-section="applications" onclick="showSection('applications')">레이저 응용</button><div><a href="3d-laser-marking.html">3D 곡면 레이저 마킹</a>
+<a href="case-vision-position-inspection.html">비전 위치 보정 및 검사</a>
+<a href="fly-laser-marking.html">플라잉 레이저 마킹</a>
+<a href="qr-datamatrix-laser-marking.html">QR·데이터매트릭스 마킹</a>
+<a href="case-automotive-dpm-grade-b.html">자동차 부품 DPM 마킹</a>
+<a href="sic-laser-marking.html">SiC 웨이퍼 마킹</a>
+<a href="laser-marking-automation.html">레이저 마킹 자동화</a></div></div>
                 <button type="button" class="nav-link" data-section="cases" onclick="showSection('cases')">적용사례</button>
-                <button type="button" class="nav-link" data-section="marking_service" onclick="showSection('marking_service')">레이저 임가공</button>
+                <a href="laser-marking-service.html" class="nav-link" style="position:relative">레이저 임가공·각인</a>
                 <button type="button" class="site-contact-button" data-section="inquiry_board" onclick="showSection('inquiry_board')">상담문의</button>
             </nav>
             <div class="site-header-actions">
@@ -927,9 +933,15 @@
                         <button type="button" onclick="showSection('home')">홈</button>
                         <button type="button" onclick="showSection('company')">회사소개</button>
                         <button type="button" onclick="showSection('products')">제품소개</button>
-                        <button type="button" onclick="showSection('applications')">레이저 응용</button>
+                        <details><summary>레이저 응용</summary><a href="index.html?section=applications">응용 분야 전체 보기</a><a href="3d-laser-marking.html">3D 곡면 레이저 마킹</a>
+<a href="case-vision-position-inspection.html">비전 위치 보정 및 검사</a>
+<a href="fly-laser-marking.html">플라잉 레이저 마킹</a>
+<a href="qr-datamatrix-laser-marking.html">QR·데이터매트릭스 마킹</a>
+<a href="case-automotive-dpm-grade-b.html">자동차 부품 DPM 마킹</a>
+<a href="sic-laser-marking.html">SiC 웨이퍼 마킹</a>
+<a href="laser-marking-automation.html">레이저 마킹 자동화</a></details>
                         <button type="button" onclick="showSection('cases')">적용사례</button>
-                        <button type="button" onclick="showSection('marking_service')">레이저 임가공</button>
+                        <a href="laser-marking-service.html" class="block py-3 font-semibold">레이저 임가공·각인</a>
                         <a href="admin.html" class="block py-3 font-semibold">관리자</a>
                     </nav>
                 </details>
@@ -1033,12 +1045,12 @@
                         <article class="home-video-card">
                             <video controls playsinline preload="none" poster="fly-marking-poster.jpg" aria-label="Fly Character Laser Marking 동영상"><source src="fly-marking-5-23.mp4" type="video/mp4">브라우저가 동영상 재생을 지원하지 않습니다.</video>
                             <h3>Fly Character Laser Marking</h3>
-                            <p>이송 중 문자 마킹</p>
+                            <p>이송 중 문자 마킹</p><a href="fly-laser-marking.html#characters" class="home-text-link">이송 조건 보기 →</a>
                         </article>
                         <article class="home-video-card">
                             <video controls playsinline preload="none" poster="fly-data-matrix-poster.jpg" aria-label="Fly Data Matrix Laser Marking 동영상"><source src="fly-data-matrix-0-7-3x.mp4" type="video/mp4">브라우저가 동영상 재생을 지원하지 않습니다.</video>
                             <h3>Fly Data Matrix Laser Marking</h3>
-                            <p>Data Matrix 코드 이송 중 레이저 마킹</p>
+                            <p>Data Matrix 코드 이송 중 레이저 마킹</p><a href="fly-laser-marking.html" class="home-text-link">플라잉 마킹 안내 →</a>
                         </article>
                     </div>
                 </div>
@@ -2021,7 +2033,7 @@
                                     <span class="product-badge">MOPA Variable Pulse</span>
                                     <span class="product-badge">3D Dynamic Focusing</span>
                                     <span class="product-badge">20W</span>
-                                    <span class="product-badge">180 × 180mm</span>
+                                    <span class="product-badge">150 × 150mm · Optical Z ±30mm</span><a href="3d-laser-marking.html" class="home-text-link">곡면 마킹 적용 안내 →</a>
                                 </div>
 
                                 <div class="mt-10 grid sm:grid-cols-2 gap-4">
@@ -2683,16 +2695,14 @@
             </section>
         </section>
 
-        <section id="applications" class="page-section">
-            <section class="bg-slate-950 text-white py-24">
-                <div class="max-w-7xl mx-auto px-6">
-                    <div class="section-kicker mb-6">Applications</div>
-                    <h2 class="text-5xl md:text-6xl font-black tracking-[-0.06em]">레이저 응용</h2>
-                    <p class="mt-6 max-w-3xl text-slate-300 leading-8 text-lg">
-                        실제 생산 현장에서 자주 요구되는 금속 레이저 마킹, QR코드·바코드·시리얼 마킹, 정밀 레이저 각인, 비전 보정 및 검사 자동화 항목을 중심으로 정리했습니다.
-                    </p>
-                </div>
-            </section>
+        <section id="applications" class="page-section"><div class="lt" style="padding-top:16px"><div class="lt-row"><h2>공정별 레이저 응용</h2></div><nav class="lt-directory" aria-label="공정별 기술 안내"><a href="3d-laser-marking.html">3D 곡면 레이저 마킹</a>
+<a href="case-vision-position-inspection.html">비전 위치 보정 및 검사</a>
+<a href="fly-laser-marking.html">플라잉 레이저 마킹</a>
+<a href="qr-datamatrix-laser-marking.html">QR·데이터매트릭스 마킹</a>
+<a href="case-automotive-dpm-grade-b.html">자동차 부품 DPM 마킹</a>
+<a href="sic-laser-marking.html">SiC 웨이퍼 마킹</a>
+<a href="laser-marking-automation.html">레이저 마킹 자동화</a>
+<a href="laser-marking-service.html">레이저 임가공·각인</a></nav></div>
             <section class="py-24 bg-[var(--kh-bg)]">
                 <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-6">
                     <article class="app-card relative kh-card rounded-sm overflow-hidden">
@@ -2762,15 +2772,7 @@
             </section>
         </section>
 
-        <section id="marking_service" class="page-section">
-            <section class="bg-slate-950 text-white py-24">
-                <div class="max-w-7xl mx-auto px-6">
-                    <div class="section-kicker mb-6">Laser Marking Service</div>
-                    <h2 class="text-5xl md:text-6xl font-black tracking-[-0.06em]">레이저 마킹 임가공</h2>
-                    <p class="mt-6 max-w-4xl text-slate-300 leading-8 text-lg">장비 도입 전 결과를 확인하고 싶거나, 자체 마킹 설비 없이 시제품·소량·반복 생산이 필요하신가요? 제품과 마킹 데이터를 보내주시면 소재와 표면 상태를 확인한 뒤 적합한 레이저와 조건을 검토해 드립니다.</p>
-                    <div class="mt-8 inline-flex px-5 py-3 border border-amber-300/30 bg-amber-300/10 text-amber-100 font-black rounded-sm">서비스 범위: 레이저 마킹·각인 · 절단 및 용접은 진행하지 않습니다.</div>
-                </div>
-            </section>
+        <section id="marking_service" class="page-section"><div class="lt"><div class="lt-path"><a href="index.html?section=home">홈</a>　/　레이저 임가공·각인</div><div class="lt-hero"><div><div class="lt-label">산업용 레이저 마킹 임가공</div><h2 class="lt-title">레이저 각인 업체를<br>찾고 계신가요?</h2><p>금속·플라스틱·유리에 로고, 일련번호, 2D 코드를 각인합니다.<br>실제 소재로 샘플을 확인한 뒤 수량과 납기를 협의합니다.</p><div class="lt-actions"><a href="index.html?section=contact&amp;inquiry=processing" class="lt-btn primary">사진·도면으로 견적 문의　→</a><a href="laser-marking-service.html#materials" class="lt-btn">소재별 사례 보기 ↓</a></div></div><div><img src="applications_metal_marking.png" alt="금속 원통 부품에 일련번호와 코드를 각인하는 공정 예시" class=""></div></div></div>
 
             <section class="py-20 bg-white">
                 <div class="max-w-7xl mx-auto px-6">
@@ -3205,7 +3207,7 @@
                     <a class="footer-link" href="qr-datamatrix-laser-marking.html">QR·Data Matrix</a>
                     <button type="button" class="footer-link" onclick="showSection('applications')">레이저 응용</button>
                     <button type="button" class="footer-link" onclick="showSection('cases')">적용사례</button>
-                    <a class="footer-link" href="laser-marking-service.html">레이저 임가공</a>
+                    <a class="footer-link" href="laser-marking-service.html">레이저 임가공·각인</a>
                     <button type="button" class="footer-link" onclick="showSection('inquiry_board')">상담문의</button>
                 </div>
             </div>
@@ -3686,7 +3688,7 @@
                     description: '자동차 부품 DPM 코드, 비전 위치 보정과 마킹 후 검사 등 쿠키혼레이저의 레이저 마킹 샘플 테스트와 적용 결과를 확인하세요.'
                 },
                 marking_service: {
-                    title: '레이저 마킹 임가공·각인 대행 | 쿠키혼레이저',
+                    title: '레이저 각인 업체 | 금속·플라스틱·유리 레이저 마킹 임가공 – 쿠키혼레이저',
                     description: '금속·플라스틱·유리 제품의 로고, 시리얼, LOT, QR·Data Matrix 레이저 마킹 임가공을 샘플부터 반복 생산까지 상담합니다.'
                 },
                 inquiry_board: {
