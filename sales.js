@@ -1,7 +1,8 @@
 const Sales = (() => {
     'use strict';
     const stages = {new:'신규',contact:'상담 중',sample:'샘플 검토',quoted:'견적 발송',won:'구매 완료',lost:'계약 불발',excluded:'통계 제외'};
-    const channels = {direct:'직접·출처 없음',naver:'네이버',google:'구글',daum:'다음',bing:'빙',
+    const aiChannels = {chatgpt:'ChatGPT',perplexity:'Perplexity',copilot:'Copilot',gemini:'Gemini',claude:'Claude'};
+    const channels = {...aiChannels,direct:'직접·출처 없음',naver:'네이버',google:'구글',daum:'다음',bing:'빙',
         naver_ad:'네이버 광고',google_ad:'구글 광고',paid:'기타 광고',external:'기타 유입',unknown:'기록 없음'};
     const source = key => Object.hasOwn(channels,key) ? channels[key] : channels.unknown;
     const options = Object.entries(stages).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
@@ -103,7 +104,7 @@ const Sales = (() => {
         'sic-laser-marking':'SiC','fly-laser-marking':'플라잉','video-vision-inspection':'영상 · 비전 검사',
         'video-fly-character':'영상 · 문자','video-fly-data-matrix':'영상 · 데이터매트릭스',
         'case-automotive-dpm-grade-b':'자동차 DPM','case-vision-position-inspection':'비전 검사',
-        'case-glass-laser-marking':'유리 사례','case-plastic-cap-qr-laser-marking':'플라스틱 사례','why-kookyhon-laser':'회사 안내'
+        'case-glass-laser-marking':'유리 사례','case-plastic-cap-qr-laser-marking':'플라스틱 사례','why-kookyhon-laser':'회사 안내',infinitemarker4:'InfiniteMarker4'
     };
     const keywords = new Map(Object.entries({
         engraving:'레이저 각인 업체',service:'레이저 마킹 임가공',fiber:'파이버 레이저 마킹기',
@@ -175,11 +176,16 @@ const Sales = (() => {
             <td>${Number(r.leads)}</td><td>${Number(r.quotes)}</td><td>${Number(r.purchases)}</td>
             <td>${rate(r.quotes,r.leads)}</td><td>${rate(r.purchases,r.leads)}</td>
             <td>${rate(r.quoted_wins,r.quotes)}</td></tr>`;
+        const ai = data.filter(r=>Object.hasOwn(aiChannels,r.channel));
+        const sumAI = field => ai.reduce((sum,r)=>sum+Number(r[field]),0);
         box.innerHTML = `<h3 class="text-xl font-bold mb-2">견적 및 구매 전환</h3>
             <p class="text-sm text-slate-600">선택 기간에 접수된 문의의 현재 영업 결과입니다. ‘통계 제외’는 집계하지 않습니다.</p>
             <div class="overflow-x-auto"><table class="w-full text-right my-4" style="min-width:700px">
             <thead><tr><th class="text-left">유입 경로</th><th>문의</th><th>견적 발송</th><th>구매</th><th>문의 → 견적</th><th>문의 → 구매</th><th>견적 → 구매</th></tr></thead>
             <tbody>${row('전체',total)}${data.sort((a,b)=>b.leads-a.leads).map(r=>row(source(r.channel),r)).join('')}</tbody></table></div>
+            <h4 class="font-bold mt-5">AI 서비스에서 유입된 문의</h4>
+            <p>문의 ${sumAI('leads')}건 · 견적 발송 ${sumAI('quotes')}건 · 구매 ${sumAI('purchases')}건</p>
+            <p class="text-sm text-slate-500">위 표에 포함된 수치입니다. AI 서비스의 출처 도메인이나 지정 링크로 확인된 문의만 집계합니다. 출처 없는 방문과 일반 검색 결과에 포함된 AI 답변은 구분할 수 없습니다.</p>
             <p class="text-sm text-slate-500">견적 → 구매는 발송 이력이 있는 건만 계산합니다. 영업 단계가 미입력된 기존 문의도 문의 수에 포함됩니다.</p>`;
         const more = document.createElement('div');
         more.style.overflowWrap='anywhere';

@@ -22,7 +22,7 @@
   const status = section.querySelector('#stats-status'), results = section.querySelector('#stats-results');
   let version = 0;
   let authorized = false;
-  const names = {home:'홈',company:'회사소개',applications:'레이저 응용',cases:'적용사례',marking_service:'레이저 임가공',inquiry_board:'상담문의',contact:'문의 작성',
+  const names = {'infinitemarker4.html':'소프트웨어 · InfiniteMarker4',home:'홈',company:'회사소개',applications:'레이저 응용',cases:'적용사례',marking_service:'레이저 임가공',inquiry_board:'상담문의',contact:'문의 작성',
     'products/fiber':'제품 · 파이버','products/uv':'제품 · UV','products/co2':'제품 · CO2','products/prisa3d':'제품 · PRISA-3D','products/custom':'맞춤형 장비',
     '3d-laser-marking.html':'3D 곡면 레이저 마킹',
     'case-vision-position-inspection.html':'비전 위치 보정 및 검사',

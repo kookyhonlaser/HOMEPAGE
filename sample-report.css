@@ -1,0 +1,5 @@
+.sample-report { width:min(92%,1100px);margin:40px auto 64px;word-break:keep-all;color:#172435 }
+.sample-report summary { cursor:pointer; font-size:clamp(17px,2vw,21px);font-weight:650 }
+.sample-report dl { display:grid;grid-template-columns:clamp(80px,16vw,180px) 1fr;margin:20px 0 }
+.sample-report dt,.sample-report dd { padding:14px 0;border-top:1px solid #d4dfea;line-height:1.7 }
+.sample-report dt,.sample-report a { font-weight:600;color:#005bac }

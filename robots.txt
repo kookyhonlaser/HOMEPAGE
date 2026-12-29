@@ -16,6 +16,9 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Allow: /
 
