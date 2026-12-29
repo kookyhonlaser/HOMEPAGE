@@ -4,3 +4,6 @@ project_id = "kzbchskpscdyzwqqcqhk"
 # Public submissions are verified with the inquiry code and password.
 # Admin downloads are verified with Supabase Auth inside the function.
 verify_jwt = false
+
+[functions.company-interest]
+verify_jwt = true

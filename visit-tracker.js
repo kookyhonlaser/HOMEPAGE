@@ -53,6 +53,7 @@
     if (document.visibilityState !== 'visible') return;
     if (isAutomatedVisitor() || isAdminViewer()) return;
     try {
+      try { window.khCompanyView?.(); } catch { /* Optional consent */ }
       const current = page();
       if (!current || current === lastPage) return;
       lastPage = current;

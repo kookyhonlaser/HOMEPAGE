@@ -3,6 +3,7 @@
   const adminId = '3be6094d-994e-4f8a-95db-7eb0cf602e32';
   const section = document.createElement('section');
   section.hidden = true;
+  section.id = 'stats-section';
   section.className = 'kh-card p-6 md:p-8 rounded-sm mb-8';
   section.innerHTML = `<h2 class="text-2xl font-black">홈페이지 방문 통계</h2>
     <p class="mt-2 text-sm text-slate-600">한국 시간 기준 · 관리자 전용</p>
@@ -13,6 +14,12 @@
       <button type="button" data-days="7" class="px-4 py-2 kh-btn-line rounded">최근 7일</button>
       <button type="button" data-days="30" class="px-4 py-2 kh-btn-line rounded">최근 30일</button>
     </form>
+    <div id="stats-tabs" role="group" aria-label="통계 보기">
+      <button type="button" aria-pressed="true" data-report="visits">방문 현황</button>
+      <button type="button" aria-pressed="false" data-report="companies">기업별 관심 제품</button>
+      <button type="button" aria-pressed="false" data-report="sales">견적 및 구매 전환</button>
+    </div>
+    <div id="company-report" aria-live="polite" hidden></div>
     <p id="stats-status" role="status" aria-live="polite"></p>
     <div id="aiEntries" class="my-5"></div>
     <div id="salesReport" class="mb-6 border-y py-5"></div>
@@ -56,16 +63,43 @@
       if (request===version && authorized) entries.textContent='AI 방문 통계를 불러오지 못했습니다.';
     }
   }
+  const company=section.querySelector('#company-report');
+  const sales=section.querySelector('#salesReport');
+  let tab='visits';
+  for (const button of section.querySelectorAll('[data-report]')) {
+    button.addEventListener('click',()=>{
+      tab=button.dataset.report;
+      for(const item of section.querySelectorAll('[data-report]')) item.setAttribute('aria-pressed',String(item===button));
+      void load();
+    });
+  }
   async function load() {
     const request = ++version;
     entries.replaceChildren();
-    section.querySelector('#salesReport').replaceChildren();
+    company.replaceChildren();
+    sales.replaceChildren();
+    company.hidden=tab!=='companies';
+    sales.hidden=tab!=='sales';
+    entries.hidden=results.hidden=tab!=='visits';
+    status.textContent='';
     results.replaceChildren();
     if (!authorized) return;
     const span = (new Date(end.value)-new Date(start.value))/86400000;
     if (!Number.isFinite(span) || span<0 || span>365) {status.textContent='시작일과 종료일을 확인하세요. 최대 366일까지 조회할 수 있습니다.';return;}
+    if(tab==='companies'){
+      company.textContent='기업 통계를 불러오는 중입니다…';
+      try {
+        const {data,error}=await supabaseClient.rpc('company_report',{p_start:start.value,p_end:end.value});
+        if(request!==version || !authorized)return;
+        if(error)throw error;
+        window.khCompanyReport(company,data);
+      } catch {
+        if(request===version && authorized)company.textContent='기업 통계를 불러오지 못했습니다.';
+      }
+      return;
+    }
+    if(tab==='sales'){void Sales.report(start.value,end.value);return;}
     void loadAI(request);
-    Sales.report(start.value,end.value);
     status.textContent='방문 통계를 불러오는 중입니다…';
     try {
       const {data,error} = await supabaseClient.rpc('get_visit_statistics',{p_start:start.value,p_end:end.value});
@@ -83,7 +117,7 @@
   }
   function sessionChanged(session) {
     authorized=!!session&&session.user.id===adminId; section.hidden=!authorized;
-    ++version; entries.replaceChildren(); results.replaceChildren(); status.textContent='';
+    ++version; company.replaceChildren(); sales.replaceChildren(); entries.replaceChildren(); results.replaceChildren(); status.textContent='';
     if(authorized) void load();
   }
   section.querySelector('form').addEventListener('submit',event=>{event.preventDefault();void load();});

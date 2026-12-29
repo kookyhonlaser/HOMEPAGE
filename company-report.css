@@ -1,0 +1,34 @@
+#stats-tabs{display:flex;flex-wrap:wrap;gap:clamp(10px,2vw,32px);border-bottom:1px solid #ced9e6;margin:8px 0 20px}
+#stats-tabs button{font-size:clamp(13px,2vw,16px);padding:12px 0;color:#536379;font-weight:600;white-space:nowrap}
+#stats-tabs [aria-pressed=true]{color:#005bac;border-bottom:3px solid}
+#company-report{font-size:15px;color:#13243b;word-break:keep-all}
+#company-report h3{font-size:21px;font-weight:700}
+#company-report p{font-size:14px;line-height:1.7;color:#51627a;margin-top:6px}
+#company-report .kh-wait{color:#005bac;font-weight:600}
+.kh-totals,.kh-firm{display:grid;align-items:center;gap:12px;padding:18px 14px}
+.kh-totals{grid-template-columns:repeat(4,1fr);margin:18px 0;background:#f5f8fc;color:#536379;font-size:14px}
+.kh-totals strong{display:block;color:#172337;font-size:24px}
+.kh-firm{grid-template-columns:21fr 30fr 20fr 12fr 12fr;border-bottom:1px solid #dce4ec;overflow-wrap:anywhere}
+.kh-firm>div:nth-last-child(-n+2),.kh-head span:nth-last-child(-n+2){text-align:right}
+.kh-head{font-size:14px;background:#f5f8fc;padding-block:12px}
+.kh-list{padding:10px 0}
+.kh-products{display:flex;flex-wrap:wrap;gap:8px;color:#005bac}
+.kh-products span+span{color:#58697e}
+.kh-firm small{display:none}
+#company-report progress{height:10px;width:60%;margin-right:10px;accent-color:#005bac}
+.kh-caution{border-left:3px solid #8eaecb;padding-left:12px}
+@media(max-width:760px){
+ #stats-section{padding:18px 12px}
+ #stats-filter label{width:calc(50% - 6px)}
+ #stats-filter input{width:100%;min-width:0;font-size:13px}
+ #stats-filter button{font-size:13px;padding:10px 12px}
+ #stats-tabs{justify-content:space-between;gap:5px}
+ .kh-totals{grid-template-columns:1fr 1fr}
+ .kh-firm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;padding-inline:0}
+ .kh-firm strong,.kh-products{width:100%}
+ .kh-firm small{display:inline;color:#526579}
+ .kh-head,.kh-firm progress{display:none}
+}
+#company-report progress::-webkit-progress-bar{background:#dce5ef}
+#company-report progress::-webkit-progress-value{background:#005bac}
+#stats-section:has([data-report=companies][aria-pressed=true])>p:last-child{display:none}
