@@ -16,10 +16,9 @@
     </form>
     <div id="stats-tabs" role="group" aria-label="통계 보기">
       <button type="button" aria-pressed="true" data-report="visits">방문 현황</button>
-      <button type="button" aria-pressed="false" data-report="companies">기업별 관심 제품</button>
+      <button type="button" aria-pressed="false" data-report="products">제품별 조회수</button>
       <button type="button" aria-pressed="false" data-report="sales">견적 및 구매 전환</button>
     </div>
-    <div id="company-report" aria-live="polite" hidden></div>
     <p id="stats-status" role="status" aria-live="polite"></p>
     <div id="aiEntries" class="my-5"></div>
     <div id="salesReport" class="mb-6 border-y py-5"></div>
@@ -44,6 +43,39 @@
     'laser-marking-automation.html':'레이저 마킹 자동화',
     'laser-marking-service.html':'레이저 임가공·각인'};
   const escape = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Page counts only. Category visits do not identify a particular model.
+  function productReport(pages) {
+    const models=['prisa.html','prisa-e.html','bpd.html','prisa-3d.html','prisa-uv.html','uv-stand.html','prisa-c.html','infinitemarker4.html'];
+    const groups={
+      'products/fiber':'파이버','products/uv':'UV','products/co2':'CO₂',
+      'products/prisa3d':'3D','products/custom':'맞춤형 장비',
+      'fiber-laser-marking-machine.html':'파이버','uv-laser-marking-machine.html':'UV',
+      'co2-laser-marking-machine.html':'CO₂','laser-marking-machine.html':'장비 종합'
+    };
+    function report(title, labels) {
+      const counts=new Map();
+      for(const {page,views} of pages){
+        if(!Object.hasOwn(labels,page) || !Number.isSafeInteger(Number(views)) || Number(views)<=0) continue;
+        const label=labels[page];
+        counts.set(label,(counts.get(label)||0)+Number(views));
+      }
+      const rows=[...counts].sort((a,b)=>b[1]-a[1]);
+      const total=rows.reduce((sum,row)=>sum+row[1],0);
+      const heading=`<h3 class="font-bold mt-6 mb-2">${title} · ${total.toLocaleString('ko-KR')}회</h3>`;
+      if(!total) return heading+'<p>선택한 기간에 기록된 조회가 없습니다.</p>';
+      return heading+`<table class="w-full text-left" aria-label="${title}">
+        <thead><tr><th class="p-2">구분</th><th class="p-2">조회수</th><th class="p-2">비중</th></tr></thead>
+        <tbody>${rows.map(([name,count])=>`<tr class="border-t">
+          <th scope="row" class="p-2">${escape(name)}</th>
+          <td class="p-2">${count.toLocaleString('ko-KR')}</td>
+          <td class="p-2">${(count/total*100).toFixed(1)}%
+            <div aria-hidden="true" style="height:5px;background:#005bac;width:${count/total*100}%"></div>
+          </td></tr>`).join('')}</tbody></table>`;
+    }
+    return '<p class="text-sm">각 표의 조회수 합계를 기준으로 비중을 계산합니다. 제품군 페이지에서 본 개별 모델은 구분할 수 없습니다.</p>'+
+      report('모델·소프트웨어 상세 페이지',Object.fromEntries(models.map(key=>[key,names[key]])))+
+      report('제품군·종합 안내 페이지',groups);
+  }
   function range(days) {
     end.value = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     const date = new Date(end.value+'T00:00:00Z'); date.setUTCDate(date.getUTCDate()-days+1); start.value=date.toISOString().slice(0,10);
@@ -63,7 +95,6 @@
       if (request===version && authorized) entries.textContent='AI 방문 통계를 불러오지 못했습니다.';
     }
   }
-  const company=section.querySelector('#company-report');
   const sales=section.querySelector('#salesReport');
   let tab='visits';
   for (const button of section.querySelectorAll('[data-report]')) {
@@ -76,36 +107,28 @@
   async function load() {
     const request = ++version;
     entries.replaceChildren();
-    company.replaceChildren();
     sales.replaceChildren();
-    company.hidden=tab!=='companies';
     sales.hidden=tab!=='sales';
-    entries.hidden=results.hidden=tab!=='visits';
+    entries.hidden=tab!=='visits';
+    results.hidden=tab==='sales';
     status.textContent='';
     results.replaceChildren();
     if (!authorized) return;
     const span = (new Date(end.value)-new Date(start.value))/86400000;
     if (!Number.isFinite(span) || span<0 || span>365) {status.textContent='시작일과 종료일을 확인하세요. 최대 366일까지 조회할 수 있습니다.';return;}
-    if(tab==='companies'){
-      company.textContent='기업 통계를 불러오는 중입니다…';
-      try {
-        const {data,error}=await supabaseClient.rpc('company_report',{p_start:start.value,p_end:end.value});
-        if(request!==version || !authorized)return;
-        if(error)throw error;
-        window.khCompanyReport(company,data);
-      } catch {
-        if(request===version && authorized)company.textContent='기업 통계를 불러오지 못했습니다.';
-      }
-      return;
-    }
     if(tab==='sales'){void Sales.report(start.value,end.value);return;}
-    void loadAI(request);
+    if(tab==='visits') void loadAI(request);
     status.textContent='방문 통계를 불러오는 중입니다…';
     try {
       const {data,error} = await supabaseClient.rpc('get_visit_statistics',{p_start:start.value,p_end:end.value});
       if (request!==version || !authorized) return;
       if (error) throw error;
       const daily=data.daily||[], pages=data.pages||[];
+      if(tab==='products'){
+        results.innerHTML=productReport(pages);
+        status.textContent='';
+        return;
+      }
       const total=daily.reduce((sum,row)=>sum+Number(row.views),0);
       const people=daily.reduce((sum,row)=>sum+Number(row.visitors),0);
       const max=Math.max(1,...daily.map(row=>Number(row.views)));
@@ -121,7 +144,7 @@
     const allowed=await window.khPermitted(session).catch(()=>false);
     if(seq!==sessionVersion)return;
     authorized=allowed&&session.user.id===adminId; section.hidden=!authorized;
-    ++version; company.replaceChildren(); sales.replaceChildren(); entries.replaceChildren(); results.replaceChildren(); status.textContent='';
+    ++version; sales.replaceChildren(); entries.replaceChildren(); results.replaceChildren(); status.textContent='';
     if(authorized) void load();
   }
   section.querySelector('form').addEventListener('submit',event=>{event.preventDefault();void load();});
