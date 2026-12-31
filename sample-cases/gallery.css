@@ -1,0 +1,64 @@
+.trials {
+    width: min(1200px, 90%);
+    margin: 50px auto;
+    color: #192432;
+    letter-spacing: -.035em;
+    word-break: keep-all;
+}
+.trials p { color: #536071; line-height: 1.75; margin-top: 9px; }
+.trials small, .trials em, .trial-row span, .trial-jump a {
+    color: var(--kh-blue);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+}
+.trials small::before { content: ""; display: inline-block; vertical-align: middle; width: 30px; border-top: 2px solid; margin-right: 10px; }
+.trials h2, .trials h3, .trials h4 { font-weight: 700; line-height: 1.4; letter-spacing: -.045em; }
+.trials h2 { margin-top: 10px; font-size: clamp(29px, 3vw, 40px); }
+.trials h3 { font-size: 24px; }
+.trials h4, .trial-cta h3 { font-size: 20px; }
+.trial-jump { display: flex; gap: 12px 26px; flex-wrap: wrap; margin: 24px 0 30px; }
+.trial-jump a { font-size: 15px; }
+.trial-jump a:hover { text-decoration: underline; }
+.trial-hero { display: grid; grid-template-columns: 59% 1fr; background: #f4f7fa; align-items: center; }
+.trial-copy { padding: 32px 38px; }
+.trial-copy h3 { font-size: 30px; }
+.trial-media { display: flex; gap: 2px; aspect-ratio: 1.54; margin-bottom: 16px; }
+.trial-hero .trial-media { aspect-ratio: 2.94; margin: 0; }
+.trials figure { flex: 1; position: relative; overflow: hidden; background: #eef1f4; }
+.trials figure img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.trials figcaption { position: absolute; left: 6px; bottom: 6px; font-size: 12px; background: #101b28dc; color: white; padding: 2px 6px; }
+.trial-hero figcaption { top: 6px; bottom: auto; }
+.trial-row, .trial-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.trial-row, #case-archive { scroll-margin-top: 130px; }
+.trial-row { border-bottom: 1px solid #cbd4dd; padding-bottom: 16px; margin: 46px 0 24px; }
+.trial-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 32px 24px; }
+.trial-grid p, .trial-cta p { font-size: 15px; line-height: 1.65; }
+.trials em { display: block; margin-bottom: 7px; letter-spacing: 0; }
+.trial-pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.trial-pair .trial-media { aspect-ratio: 2.5; }
+.trial-cta { margin-top: 52px; padding-top: 30px; border-top: 1px solid #cbd4dd; }
+.trial-cta button { flex-shrink: 0; }
+.trials img[src$="/pc-hole.webp"] { object-position: 98% center; }
+.trials img[src$="/power.webp"], .trials img[src$="/copper-wire.webp"] { transform: scale(1.55); }
+.trials img[src$="/vehicle.webp"] { transform: scale(1.36) translateY(10%); }
+.trials img[src$="/drive.webp"], .trials img[src$="/terrain.webp"] { object-position: 41% center; }
+@media (max-width: 1050px) {
+    .trial-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .trial-hero { display: block; }
+    .trial-pair .trial-media { aspect-ratio: 1.54; }
+}
+@media (max-width: 700px) {
+    .trials { margin: 30px auto; }
+    .trial-grid { grid-template-columns: minmax(0,1fr); }
+    .trial-copy { padding: 22px; }
+    .trial-copy h3 { font-size: 24px; }
+    .trial-jump { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 6px; }
+    .trial-jump a { font-size: 13px; }
+    .trial-row h3 { font-size: 21px; }
+    .trial-row { margin-top: 34px; }
+    .trial-cta { flex-direction: column; align-items: start; }
+    .trials figcaption { font-size: 11px; padding: 1px 4px; }
+    .trial-media:has(figure + figure) { aspect-ratio: 1.9; }
+    .trial-hero .trial-media { aspect-ratio: 2.94; }
+}
