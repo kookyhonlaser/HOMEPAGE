@@ -62,3 +62,27 @@
     .trial-media:has(figure + figure) { aspect-ratio: 1.9; }
     .trial-hero .trial-media { aspect-ratio: 2.94; }
 }
+
+.trial-panel {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(360px, 1fr);
+    gap: 32px;
+    align-items: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #dde4eb;
+    scroll-margin-top: 130px;
+}
+.trial-panel .trial-media { margin: 0; aspect-ratio: 2170 / 725; }
+.trial-panel figure { background: #fff; }
+.trial-panel figure img { object-fit: contain; }
+.trial-panel dl { margin: 18px 0 12px; display: flex; gap: 8px 32px; flex-wrap: wrap; }
+.trial-panel dt { font-size: 14px; color: var(--kh-blue); font-weight: 600; }
+.trial-panel dd { margin: 3px 0 0; font-size: 17px; font-weight: 600; }
+.trial-panel .panel-note { margin-top: 2px; font-size: 13px; }
+@media (max-width: 900px) {
+    .trial-panel { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .trial-panel dl { column-gap: 18px; }
+    .trial-panel dd { font-size: 16px; }
+}
+.trial-panel h4 { text-wrap: balance; }
